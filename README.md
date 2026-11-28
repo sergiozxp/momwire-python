@@ -98,3 +98,36 @@ malla; una ejecución del ejemplo por sí sola no demuestra precisión.
 - [README upstream fijado al commit de referencia](https://github.com/stevenmburns/momwire/blob/1d2734e085f481ad10acf417aa7f89b34f54c224/README.md)
 - [Distribuciones PyPI 0.97.2](https://pypi.org/project/momwire/0.97.2/)
 
+## Uso sencillo en Windows (sin escribir comandos)
+
+Ahora se incluyen dos archivos BAT para usuarios que prefieren utilizar el Explorador de Windows:
+
+1. Descarga este repositorio mediante **Code > Download ZIP** y descomprímelo.
+2. Si no tienes Python, instala **Python 3.12 de 64 bits** desde [python.org](https://www.python.org/downloads/windows/), incluyendo el lanzador `py`.
+3. Haz doble clic en **`Instalar_momwire.bat`** una sola vez. Crea el entorno `.venv` en esta carpeta e instala `momwire==0.97.2` desde PyPI. Requiere Internet durante la instalación.
+4. Haz doble clic en **`Ejecutar_momwire.bat`**. Aparecerá una ventana para elegir un archivo `.nec`, inicialmente situada en la carpeta de los BAT.
+5. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**. La salida se guarda junto a la antena como `nombre_momwire.out`. Puedes abrirla con el Bloc de notas.
+
+Si momwire rechaza una instrucción o informa `ERROR:`, el lanzador muestra el problema y escribe `nombre_momwire_error.txt`. Si ya existe el archivo de salida, solicita confirmación antes de reemplazarlo. Los archivos `.nec` nunca se sobrescriben.
+
+### Compatibilidad de tarjetas NEC-2
+
+El lanzador **no implementa por su cuenta** los cálculos: entrega las tarjetas al intérprete de `momwire-nec2c`. Este motor reconoce un *subconjunto documentado* del dialecto NEC-2, con restricciones de campos y geometría. La aceptación de una tarjeta no garantiza compatibilidad con todas sus variantes ni equivalencia numérica con NEC-2.
+
+| Tarjeta | Función | Precaución |
+|---|---|---|
+| `CM`, `CE`, `EN` | Comentarios y finalización | Formato NEC estándar, sujeto al lector |
+| `GW`, `GE` | Geometría de conductores | Verificar radios, segmentos y conexiones |
+| `EX` | Excitación | Verificar puerto y ubicación física de la fuente |
+| `FR` | Frecuencia y barrido | Lo interpreta el motor; el BAT no lo descompone |
+| `GN` | Terreno | Depende del tipo y de la formulación admitida |
+| `LD` | Cargas y pérdidas | Depende del subtipo de carga |
+| `RP` | Solicitud de patrón | La salida nativa puede contener datos; el BAT no produce gráficos 2D/3D |
+| Otras tarjetas (`NT`, `TL`, `EK`, etc.) | Redes, líneas, opciones | Consultar compatibilidad y restricciones por tarjeta |
+
+Consulta la lista normativa, con tarjetas admitidas, rechazadas y restricciones:
+**[Gramática NEC-2 de momwire](https://momwire.dev/reference/deck-grammar-nec2/)**.
+Consulta también la **[guía oficial de ejecución del motor](https://momwire.dev/reference/portal-usage/)**.
+
+**Alcance:** este lanzador genera el archivo de salida nativo del motor. No garantiza gráficos 2D/3D, ni convierte todas las salidas en CSV, ni convierte tarjetas NEC no soportadas. La ejecución y el tratamiento físico de `GN`, `LD` o `RP` deben verificarse en la salida y documentación del motor.
+
