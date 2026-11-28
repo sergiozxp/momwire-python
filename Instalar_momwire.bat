@@ -52,12 +52,25 @@ exit /b %ERRORLEVEL%
 set "PYTHON_CMD="
 where py >nul 2>&1
 if errorlevel 1 goto check_local
-for %%V in (3.12 3.13 3.11 3.10) do (
-  py -%%V -c "import sys,struct; assert sys.version_info[:2] == (%%V) and struct.calcsize('P') == 8" >nul 2>&1
-  if not errorlevel 1 (
-    set "PYTHON_CMD=py -%%V"
-    goto :eof
-  )
+py -3.12 -c "import struct; assert struct.calcsize('P') == 8" >nul 2>&1
+if not errorlevel 1 (
+  set "PYTHON_CMD=py -3.12"
+  goto :eof
+)
+py -3.13 -c "import struct; assert struct.calcsize('P') == 8" >nul 2>&1
+if not errorlevel 1 (
+  set "PYTHON_CMD=py -3.13"
+  goto :eof
+)
+py -3.11 -c "import struct; assert struct.calcsize('P') == 8" >nul 2>&1
+if not errorlevel 1 (
+  set "PYTHON_CMD=py -3.11"
+  goto :eof
+)
+py -3.10 -c "import struct; assert struct.calcsize('P') == 8" >nul 2>&1
+if not errorlevel 1 (
+  set "PYTHON_CMD=py -3.10"
+  goto :eof
 )
 :check_local
 if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" (
