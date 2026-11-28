@@ -16,27 +16,27 @@ PyPI publica wheels de `momwire 0.97.2`, incluido Windows x64 para las
 versiones compatibles de CPython. `pip` selecciona automáticamente el wheel
 correspondiente a la instalación de Python.
 
-## Instalación en Windows
+## Instalación automática en Windows (un solo BAT)
 
-Descarga este repositorio como ZIP desde GitHub y descomprímelo. Abre
-PowerShell en la carpeta `momwire-python` y ejecuta:
+1. Descarga el repositorio con **Code → Download ZIP**, descomprímelo y haz doble clic en **`Instalar_momwire.bat`**.
+2. El instalador verifica si hay Python compatible de **64 bits** (3.10 a 3.13). Si ya existe, lo reutiliza, sin cambiar su instalación.
+3. Si no existe, **pregunta si autorizas** descargar e instalar Python 3.12.10 desde el servidor oficial de Python (`python.org`). Verifica que el ejecutable tenga una firma digital válida de **Python Software Foundation** antes de instalarlo, solo para tu usuario de Windows.
+4. A continuación crea `.venv` dentro del repositorio, instala `momwire==0.97.2` desde PyPI, verifica su presencia y **abre automáticamente el selector de archivos NEC**.
+5. En futuras ejecuciones, basta con abrir **`Ejecutar_momwire.bat`** para seleccionar una antena.
+
+Necesitas Windows x64, conexión a Internet durante la primera instalación y permiso para instalar Python en tu cuenta de usuario. No se requieren permisos de administrador en una configuración habitual; en equipos administrados pueden existir restricciones. El instalador no sobrescribe archivos NEC ni modifica intencionalmente instalaciones previas de Python.
+
+**Descarga oficial de respaldo:** [Python 3.12.10 para Windows x64](https://www.python.org/downloads/release/python-31210/). Esta es la última versión 3.12 que publicó un instalador clásico de Windows de 64 bits; las actualizaciones posteriores de la rama no distribuyen instalador binario clásico.
+
+### Alternativa: instalación manual con PowerShell
+
+Si prefieres controlar cada paso y ya tienes Python 3.12 de 64 bits, abre PowerShell en la carpeta del repositorio:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Si PowerShell indica que no encuentra `py -3.12`, instala Python 3.12 x64
-desde [python.org](https://www.python.org/downloads/windows/) y vuelve a
-ejecutar los comandos. También puedes sustituir `py -3.12` por `py -3.13` u
-otra versión de Python compatible.
-
-Comprueba la instalación:
-
-```powershell
-python -c "from importlib.metadata import version; print(version('momwire'))"
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\examples\run_bs2.py
 ```
 
 ## Ejecutar el ejemplo BS2
@@ -100,13 +100,9 @@ malla; una ejecución del ejemplo por sí sola no demuestra precisión.
 
 ## Uso sencillo en Windows (sin escribir comandos)
 
-Ahora se incluyen dos archivos BAT para usuarios que prefieren utilizar el Explorador de Windows:
+Para el primer uso, ejecuta **`Instalar_momwire.bat`**: verifica Python, ofrece instalarlo si falta, instala momwire y **abre el selector NEC automáticamente**. Para usos posteriores, ejecuta **`Ejecutar_momwire.bat`**.
 
-1. Descarga este repositorio mediante **Code > Download ZIP** y descomprímelo.
-2. Si no tienes Python, instala **Python 3.12 de 64 bits** desde [python.org](https://www.python.org/downloads/windows/), incluyendo el lanzador `py`.
-3. Haz doble clic en **`Instalar_momwire.bat`** una sola vez. Crea el entorno `.venv` en esta carpeta e instala `momwire==0.97.2` desde PyPI. Requiere Internet durante la instalación.
-4. Haz doble clic en **`Ejecutar_momwire.bat`**. Aparecerá una ventana para elegir un archivo `.nec`, inicialmente situada en la carpeta de los BAT.
-5. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**. La salida se guarda junto a la antena como `nombre_momwire.out`. Puedes abrirla con el Bloc de notas.
+El selector empieza en la carpeta del BAT. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**. La salida se guarda junto a la antena como `nombre_momwire.out`, que puedes abrir con el Bloc de notas.
 
 Si momwire rechaza una instrucción o informa `ERROR:`, el lanzador muestra el problema y escribe `nombre_momwire_error.txt`. Si ya existe el archivo de salida, solicita confirmación antes de reemplazarlo. Los archivos `.nec` nunca se sobrescriben.
 
