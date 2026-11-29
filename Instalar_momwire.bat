@@ -44,9 +44,9 @@ if errorlevel 1 goto failure
 
 echo.
 echo Instalacion completada correctamente.
-echo Abriendo el selector de antenas...
-call "%~dp0Ejecutar_momwire.bat"
-exit /b %ERRORLEVEL%
+echo Ahora haga doble clic en Ejecutar_momwire.bat para simular una antena
+pause
+exit /b 0
 
 :find_python
 set "PYTHON_CMD="
