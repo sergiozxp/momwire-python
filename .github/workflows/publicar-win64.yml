@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/publicar-win64.yml"
+      - "Instalar_momwire.bat"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -52,15 +54,20 @@ jobs:
           print("ZIP validado: 4 archivos en la raiz; BAT con CRLF")
           PY
 
-      - name: Crear Release v1.0-win64
+      - name: Actualizar Release v1.0-win64
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          gh release create v1.0-win64 momwire-python-win64.zip \
+          # Actualizar el tag existente para que la Release apunte a este main.
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/v1.0-win64" \
+            -f sha="${GITHUB_SHA}" -F force=true
+          # Sustituir el asset sin cambiar el nombre ni crear otra Release.
+          gh release upload v1.0-win64 momwire-python-win64.zip --clobber
+          gh release edit v1.0-win64 \
             --title "momwire-python para Windows (momwire 0.97.2)" \
-            --notes "Paquete para Windows con instalador y selector de antenas NEC. Instalar_momwire.bat comprueba e instala Python cuando es necesario y descarga momwire==0.97.2 desde PyPI, sin modificar el motor. Después se utiliza Ejecutar_momwire.bat con doble clic para seleccionar un archivo NEC y guardar la salida junto al modelo." \
-            --target "${GITHUB_SHA}" \
+            --notes "Paquete para Windows con instalador y selector de antenas NEC. Instalar_momwire.bat comprueba e instala Python cuando es necesario, instala momwire==0.97.2 desde PyPI sin modificar el motor, muestra la version instalada y termina sin abrir el selector. Despues, haga doble clic en Ejecutar_momwire.bat para seleccionar la antena NEC y guardar la salida junto al modelo." \
+            --target "${GITHUB_SHA}"
 
       - name: Verificar descarga de la Release
         env:
@@ -75,5 +82,9 @@ jobs:
               names = z.namelist()
               assert sorted(names) == sorted(["Instalar_momwire.bat", "Ejecutar_momwire.bat", "seleccionar_y_ejecutar.py", "requirements.txt"])
               assert z.read("Instalar_momwire.bat").startswith(b"@echo off\r\n")
-          print("Release descargada y contenido validado")
+          installer = z.read("Instalar_momwire.bat").decode("utf-8")
+          assert "Ahora haga doble clic en Ejecutar_momwire.bat para simular una antena" in installer
+          assert "call \"%~dp0Ejecutar_momwire.bat\"" not in installer
+          assert "exit /b 0" in installer
+          print("Release descargada y contenido actualizado validado")
           PY
