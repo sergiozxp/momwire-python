@@ -42,7 +42,11 @@ def main() -> int:
         return 0
 
     source = Path(selection)
-    # Dos niveles por encima de la carpeta del script: C:\\antenas\\salidas\n    output_dir = Path(__file__).resolve().parent.parent.parent / "salidas"\n    if not output_dir.is_dir():\n        output_dir = source.parent\n    destination = output_dir / (source.stem + "_momwire.out")
+    # Dos niveles por encima de la carpeta del script: C:\antenas\salidas
+    output_dir = Path(__file__).resolve().parent.parent.parent / "salidas"
+    if not output_dir.is_dir():
+        output_dir = source.parent
+    destination = output_dir / (source.stem + "_momwire.out")
     diagnostics = source.with_name(source.stem + "_momwire_error.txt")
 
     if destination.exists() and not messagebox.askyesno(
