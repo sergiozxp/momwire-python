@@ -19,9 +19,9 @@ correspondiente a la instalación de Python.
 ## Instalación automática en Windows (un solo BAT)
 
 1. Descarga **[`momwire-python-win64.zip`](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)** desde **Releases → Assets** y descomprímelo. El archivo `Instalar_momwire.bat` queda directamente en la carpeta extraída.
-2. El instalador verifica si hay Python compatible de **64 bits** (3.10 a 3.13). Si ya existe, lo reutiliza, sin cambiar su instalación.
-3. Si no existe, **pregunta si autorizas** descargar e instalar Python 3.12.10 desde el servidor oficial de Python (`python.org`). Verifica que el ejecutable tenga una firma digital válida de **Python Software Foundation** antes de instalarlo, solo para tu usuario de Windows.
-4. A continuación crea `.venv` dentro del repositorio, instala `momwire==0.97.2` desde PyPI, verifica su presencia, muestra la versión instalada y finaliza correctamente. **Para simular una antena, haz doble clic en `Ejecutar_momwire.bat`**.
+2. **[1/3] Python:** el instalador busca una versión compatible de **64 bits** (3.10 a 3.13), muestra su versión completa y ruta, e indica si la reutiliza sin modificarla. Si ya existe `.venv`, informa el Python de ese entorno.
+3. Si no encuentra Python compatible, lo informa y **pregunta si autorizas** descargar e instalar Python 3.12.10 desde el servidor oficial (`python.org`). Verifica la firma digital válida de **Python Software Foundation** antes de instalarlo, solo para tu usuario.
+4. **[2/3] Entorno .venv**: crea o reutiliza el entorno Python de esta carpeta. **[3/3] momwire**: instala `momwire==0.97.2` desde PyPI, verifica su presencia, muestra la versión instalada y termina correctamente. **Para simular una antena, haz doble clic en `Ejecutar_momwire.bat`**.
 5. En futuras ejecuciones, basta con abrir **`Ejecutar_momwire.bat`** para seleccionar una antena.
 
 Necesitas Windows x64, conexión a Internet durante la primera instalación y permiso para instalar Python en tu cuenta de usuario. No se requieren permisos de administrador en una configuración habitual; en equipos administrados pueden existir restricciones. El instalador no sobrescribe archivos NEC ni modifica intencionalmente instalaciones previas de Python.
