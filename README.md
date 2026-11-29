@@ -18,7 +18,7 @@ correspondiente a la instalación de Python.
 
 ## Instalación automática en Windows (un solo BAT)
 
-1. Descarga el repositorio con **Code → Download ZIP**, descomprímelo y haz doble clic en **`Instalar_momwire.bat`**.
+1. Descarga **[`momwire-python-win64.zip`](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)** desde **Releases → Assets** y descomprímelo. El archivo `Instalar_momwire.bat` queda directamente en la carpeta extraída.
 2. El instalador verifica si hay Python compatible de **64 bits** (3.10 a 3.13). Si ya existe, lo reutiliza, sin cambiar su instalación.
 3. Si no existe, **pregunta si autorizas** descargar e instalar Python 3.12.10 desde el servidor oficial de Python (`python.org`). Verifica que el ejecutable tenga una firma digital válida de **Python Software Foundation** antes de instalarlo, solo para tu usuario de Windows.
 4. A continuación crea `.venv` dentro del repositorio, instala `momwire==0.97.2` desde PyPI, verifica su presencia y **abre automáticamente el selector de archivos NEC**.
@@ -100,7 +100,7 @@ malla; una ejecución del ejemplo por sí sola no demuestra precisión.
 
 ## Uso sencillo en Windows (sin escribir comandos)
 
-Para el primer uso, ejecuta **`Instalar_momwire.bat`**: verifica Python, ofrece instalarlo si falta, instala momwire y **abre el selector NEC automáticamente**. Para usos posteriores, ejecuta **`Ejecutar_momwire.bat`**.
+Descarga desde **[Releases → Assets → momwire-python-win64.zip](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)**, descomprime el ZIP (sin carpeta intermedia) y ejecuta **`Instalar_momwire.bat`**: verifica Python, ofrece instalarlo si falta, instala momwire y **abre el selector NEC automáticamente**. Para usos posteriores, ejecuta **`Ejecutar_momwire.bat`**.
 
 El selector empieza en la carpeta del BAT. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**. La salida se guarda junto a la antena como `nombre_momwire.out`, que puedes abrir con el Bloc de notas.
 
