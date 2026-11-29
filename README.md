@@ -102,9 +102,13 @@ malla; una ejecución del ejemplo por sí sola no demuestra precisión.
 
 Descarga desde **[Releases → Assets → momwire-python-win64.zip](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)**, descomprime el ZIP (sin carpeta intermedia) y ejecuta **`Instalar_momwire.bat`**: verifica Python, ofrece instalarlo si falta, instala momwire y muestra su versión antes de terminar. Después, haz doble clic en **`Ejecutar_momwire.bat`** para abrir el selector NEC; usa este mismo archivo BAT para las siguientes simulaciones.
 
-El selector empieza en la carpeta del BAT. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**. La salida se guarda junto a la antena como `nombre_momwire.out`, que puedes abrir con el Bloc de notas.
+El selector empieza en la carpeta del BAT. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**.
 
-Si momwire rechaza una instrucción o informa `ERROR:`, el lanzador muestra el problema y escribe `nombre_momwire_error.txt`. Si ya existe el archivo de salida, solicita confirmación antes de reemplazarlo. Los archivos `.nec` nunca se sobrescriben.
+**Dónde se guarda el resultado:** si existe una carpeta `salidas` dos niveles por encima de la carpeta que contiene `seleccionar_y_ejecutar.py`, el archivo `nombre_momwire.out` se guarda allí; si no, se guarda junto al archivo NEC. Ejemplo: si el script está en `C:\\antenas\\motores\\momwire-python-main`, la salida se guarda en `C:\\antenas\\salidas` cuando esa carpeta existe.
+
+Al finalizar, el lanzador muestra en la consola **Bloques de frecuencia : N** (líneas `FREQUENCY :`) y **Bloques de patron : N** (líneas `RADIATION PATTERNS`). Advierte con **ATENCION** cuando el archivo contiene `ERROR`, imprime la ruta del `.out` y el mensaje **«Suba este archivo al visor, eligiendo el motor momwire.»**. Abre automáticamente el Explorador de Windows con el archivo de salida seleccionado; **no pregunta si deseas abrir el Bloc de notas**.
+
+Si momwire rechaza una instrucción o informa `ERROR:`, el lanzador muestra el problema y escribe `nombre_momwire_error.txt` **junto al archivo NEC original**, como antes. Si ya existe el archivo de salida, solicita confirmación antes de reemplazarlo. Los archivos `.nec` nunca se sobrescriben.
 
 ### Compatibilidad de tarjetas NEC-2
 
