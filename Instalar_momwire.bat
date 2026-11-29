@@ -10,27 +10,42 @@ echo INSTALADOR AUTOMATICO DE MOMWIRE PARA WINDOWS
 echo ==============================================
 echo.
 
-if exist "%VENV_PY%" goto install_momwire
+echo [1/3] Buscando Python...
+if exist "%VENV_PY%" goto existing_venv
 call :find_python
-if defined PYTHON_CMD goto create_venv
+if defined PYTHON_CMD goto found_python
 
-echo No se encontro una instalacion compatible de Python de 64 bits.
+echo       No se encontro Python 3.10 a 3.13 de 64 bits.
 choice /C SN /N /M "Descargar e instalar Python 3.12.10 desde python.org? [S/N]: "
 if errorlevel 2 goto canceled
 
 call :install_python
 if errorlevel 1 goto failure
 
+:found_python
+%PYTHON_CMD% -c "import sys,struct; print('      Encontrado: Python '+sys.version.split()[0]+' ('+str(struct.calcsize('P')*8)+' bits)'); print('      Ruta: '+sys.executable)"
+if errorlevel 1 goto failure
+echo       Se reutiliza; no se modifica su instalacion.
+goto create_venv
+
+:existing_venv
+"%VENV_PY%" -c "import sys,struct; print('      Encontrado: Python '+sys.version.split()[0]+' ('+str(struct.calcsize('P')*8)+' bits)'); print('      Ruta: '+sys.executable)"
+if errorlevel 1 goto failure
+echo       Se reutiliza el Python del entorno .venv.
+echo.
+echo [2/3] Entorno .venv: existente.
+goto install_momwire
+
 :create_venv
 echo.
-echo Creando el entorno independiente .venv...
+echo [2/3] Entorno .venv: creando...
 %PYTHON_CMD% -m venv "%~dp0.venv"
 if errorlevel 1 goto failure
 if not exist "%VENV_PY%" goto failure
 
 :install_momwire
 echo.
-echo Instalando momwire y sus dependencias...
+echo [3/3] momwire: instalando y verificando...
 "%VENV_PY%" -m pip install --upgrade pip
 if errorlevel 1 goto failure
 "%VENV_PY%" -m pip install -r "%~dp0requirements.txt"
