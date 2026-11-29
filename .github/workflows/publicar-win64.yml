@@ -7,6 +7,7 @@ on:
       - ".github/workflows/publicar-win64.yml"
       - "Instalar_momwire.bat"
       - "README.md"
+      - "seleccionar_y_ejecutar.py"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +21,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      - name: Verificar sintaxis del selector
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from ast import parse
+          src = Path("seleccionar_y_ejecutar.py").read_text(encoding="utf-8")
+          parse(src)
+          assert 'Bloques de frecuencia :' in src
+          assert 'Bloques de patron :' in src
+          assert 'Suba este archivo al visor, eligiendo el motor momwire.' in src
+          assert 'messagebox.askyesno(\n        "Simulacion finalizada"' not in src
+          assert 'explorer.exe' in src
+          print("Sintaxis del selector correcta")
+          PY
 
       - name: Construir y validar ZIP
         shell: bash
