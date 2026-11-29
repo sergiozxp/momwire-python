@@ -21,11 +21,16 @@ if errorlevel 2 goto canceled
 
 call :install_python
 if errorlevel 1 goto failure
+set "PYTHON_FRESH=1"
 
 :found_python
 %PYTHON_CMD% -c "import sys,struct; print('      Encontrado: Python '+sys.version.split()[0]+' ('+str(struct.calcsize('P')*8)+' bits)'); print('      Ruta: '+sys.executable)"
 if errorlevel 1 goto failure
-echo       Se reutiliza; no se modifica su instalacion.
+if defined PYTHON_FRESH (
+  echo       Instalado ahora; no se modificaron otras instalaciones de Python.
+) else (
+  echo       Se reutiliza; no se modifica su instalacion.
+)
 goto create_venv
 
 :existing_venv
