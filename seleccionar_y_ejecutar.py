@@ -2,7 +2,8 @@
 """Selector de archivos NEC para el ejecutable oficial momwire-nec2c.
 
 No cambia las tarjetas ni convierte el barrido FR: momwire interpreta
-el archivo original. Solo guarda la salida del motor junto al NEC.
+el archivo original. Guarda la salida en la carpeta salidas, si existe,
+o junto al archivo NEC seleccionado en caso contrario.
 """
 from __future__ import annotations
 
@@ -41,12 +42,12 @@ def main() -> int:
         return 0
 
     source = Path(selection)
-    destination = source.with_name(source.stem + "_momwire.out")
+    # Dos niveles por encima de la carpeta del script: C:\\antenas\\salidas\n    output_dir = Path(__file__).resolve().parent.parent.parent / "salidas"\n    if not output_dir.is_dir():\n        output_dir = source.parent\n    destination = output_dir / (source.stem + "_momwire.out")
     diagnostics = source.with_name(source.stem + "_momwire_error.txt")
 
     if destination.exists() and not messagebox.askyesno(
         "Archivo existente",
-        f"El archivo de salida ya existe:\n{destination.name}\n\n¿Desea reemplazarlo?",
+        f"El archivo de salida ya existe:\n{destination}\n\n¿Desea reemplazarlo?",
         parent=root,
     ):
         root.destroy()
@@ -72,7 +73,19 @@ def main() -> int:
         return 1
 
     output = destination.read_text(encoding="utf-8", errors="replace") if destination.exists() else ""
-    errors = [line.strip() for line in output.splitlines() if re.match(r"^\s*ERROR\s*:", line, re.I)]
+    lines = output.splitlines()
+    frequency_blocks = sum(bool(re.search(r"\bFREQUENCY\s*:", line, re.I)) for line in lines)
+    pattern_blocks = sum("RADIATION PATTERNS" in line.upper() for line in lines)
+    contains_error = "ERROR" in output.upper()
+
+    print(f"Bloques de frecuencia : {frequency_blocks}", flush=True)
+    print(f"Bloques de patron : {pattern_blocks}", flush=True)
+    if contains_error:
+        print("ATENCION: el archivo de salida contiene la palabra ERROR.", flush=True)
+    print(f"Archivo de salida: {destination}", flush=True)
+    print("Suba este archivo al visor, eligiendo el motor momwire.", flush=True)
+
+    errors = [line.strip() for line in lines if re.match(r"^\s*ERROR\s*:", line, re.I)]
     failed = result.returncode != 0 or not output.strip() or bool(errors)
 
     if failed:
@@ -94,14 +107,11 @@ def main() -> int:
         root.destroy()
         return 1
 
-    print(f"Resultado guardado en: {destination}", flush=True)
-    if messagebox.askyesno(
-        "Simulacion finalizada",
-        f"Resultado guardado en:\n{destination}\n\n"
-        "¿Desea abrirlo en el Bloc de notas?",
-        parent=root,
-    ):
-        subprocess.Popen(["notepad.exe", str(destination)])
+    # Mostrar el resultado en su carpeta sin abrir cuadros de pregunta.
+    try:
+        subprocess.Popen(["explorer.exe", "/select," + str(destination)])
+    except OSError as exc:
+        print(f"ATENCION: no se pudo abrir el Explorador de Windows: {exc}", flush=True)
     root.destroy()
     return 0
 
