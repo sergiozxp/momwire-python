@@ -82,9 +82,9 @@ jobs:
               names = z.namelist()
               assert sorted(names) == sorted(["Instalar_momwire.bat", "Ejecutar_momwire.bat", "seleccionar_y_ejecutar.py", "requirements.txt"])
               assert z.read("Instalar_momwire.bat").startswith(b"@echo off\r\n")
-          installer = z.read("Instalar_momwire.bat").decode("utf-8")
-          assert "Ahora haga doble clic en Ejecutar_momwire.bat para simular una antena" in installer
-          assert "call \"%~dp0Ejecutar_momwire.bat\"" not in installer
-          assert "exit /b 0" in installer
+              installer = z.read("Instalar_momwire.bat").decode("utf-8")
+              assert "Ahora haga doble clic en Ejecutar_momwire.bat para simular una antena" in installer
+              assert "call \"%~dp0Ejecutar_momwire.bat\"" not in installer
+              assert "exit /b 0" in installer
           print("Release descargada y contenido actualizado validado")
           PY
