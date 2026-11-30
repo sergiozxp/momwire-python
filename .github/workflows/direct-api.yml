@@ -1,0 +1,39 @@
+name: Direct API experimental
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r requirements-api.txt
+      - run: python -m compileall momwire_api.py tests/check_api.py
+      - run: python -m tests.check_api
+      - if: runner.os == 'Windows'
+        run: python -m pip install pyinstaller==6.16.0
+      - if: runner.os == 'Windows'
+        run: python -m PyInstaller --onedir --name momwire-api --collect-all momwire momwire_api.py
+      - if: runner.os == 'Windows'
+        run: |
+          dist/momwire-api/momwire-api.exe --solver bs2 examples/api_dipole_jacket.json bs2.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dist/momwire-api/momwire-api.exe --solver razor2p examples/api_dipole_jacket.json razor2p.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: momwire-api-win64-experimental
+          path: |
+            dist/momwire-api/
+            bs2.json
+            razor2p.json
