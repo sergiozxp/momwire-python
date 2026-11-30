@@ -133,43 +133,23 @@ def main():
                   "frequencies_mhz": [7.0], "theta_deg": [0, 45, 90], "phi_deg": [0]}, "bs2")["results"][0]
     check("monopolo λ/4 sobre PEC: ≈ 5.2 dBi a 0° de elevación", abs(mo["gain_dbi"][2][0] - 5.2) < 0.4, "%.3f" % mo["gain_dbi"][2][0])
 
-    # 7. Roster: every solver answers the baseline; refusals come from the solver's own capability sentences
-    base = free_dipole(ground=GROUND, wire_conductivity=None)
-    base["wires"] = [[[-5.05, 0, 10], [5.05, 0, 10]]]
-    base.update(n_per_edge_per_wire=[[22]], feed_arclength=5.05, frequencies_mhz=[14.1], theta_deg=[90], phi_deg=[90])
-    zs = {}
-    for s in A.SOLVERS:
-        try:
-            zr_, xr_, _ = zr(base, s)
-            zs[s] = (zr_, xr_)
-        except ValueError as e:
-            zs[s] = str(e)
-    ok = [s for s, v in zs.items() if isinstance(v, tuple)]
-    check("roster: bs1 bs2 bs3 hmatrix arrayblock sinusoidal sg razor2p resuelven", set(ok) >= {
-        "bs1", "bs2", "bs3", "hmatrix", "arrayblock", "sinusoidal", "sg", "razor2p"}, ", ".join(sorted(ok)))
-    LOG["roster"] = {s: (list(v) if isinstance(v, tuple) else v) for s, v in zs.items()}
-    gal = [zs[s] for s in ("bs2", "bs3", "sg", "hmatrix", "arrayblock")]
-    check("roster: bs2/bs3/sg/hmatrix/arrayblock coinciden en Z (< 1 %)",
-          all(close(v[0], gal[0][0], 1e-2) and abs(v[1] - gal[0][1]) < 1.0 for v in gal))
-    try:
-        zr(buried(), "hmatrix")
-        check("hmatrix rechaza hilos enterrados", False)
-    except ValueError as e:
-        check("hmatrix rechaza hilos enterrados", "below the ground plane" in str(e))
-    try:
-        zr(free_dipole(), "pulse")
-        check("pulse rechaza pérdidas de conductor", False)
-    except ValueError as e:
-        check("pulse rechaza pérdidas de conductor", "wire loading" in str(e))
-
     # 8. Multi-wire: inverted V with a junction at the apex, feed at the apex, bs2 vs sinusoidal
     iv = {"wires": [[[-8, 0, 9], [0, 0, 15]], [[0, 0, 15], [8, 0, 9]]], "n_per_edge_per_wire": [[20], [20]],
           "junctions": [[[0, "end"], [1, "start"]]], "feed_wire_index": 0, "feed_arclength": 10.0,
           "wire_radius": 0.001, "ground": GROUND, "frequencies_mhz": [7.0], "theta_deg": [90], "phi_deg": [90]}
     b2 = zr(iv, "bs2")
-    sn = zr(iv, "sinusoidal")
-    check("V invertida con unión: bs2 y sinusoidal coinciden (|ΔZ| < 5 %)", abs(complex(*b2[:2]) - complex(*sn[:2])) < 0.05 * abs(complex(*sn[:2])),
+    sn = zr(iv, "razor2p")
+    check("V invertida con unión: bs2 y razor2p coinciden (|ΔZ| < 5 %)", abs(complex(*b2[:2]) - complex(*sn[:2])) < 0.05 * abs(complex(*sn[:2])),
           "bs2 %.1f%+.1fj sin %.1f%+.1fj" % (b2[0], b2[1], sn[0], sn[1]))
+
+    # 8b. Output completeness
+    o = A.solve(iv, "bs2")["results"][0]
+    need = {"r_ohm", "x_ohm", "swr", "return_loss_db", "reflection_coefficient", "feed_current_a", "input_power_w",
+            "gain_dbi", "gain_theta_dbi", "gain_phi_dbi", "e_theta", "e_phi", "peak_gain_dbi", "peak_direction", "currents"}
+    check("salida completa (campos)", need <= set(o), str(sorted(need - set(o))))
+    check("salida: corrientes por elemento (40 elementos, 3 coords)", len(o["currents"]["midpoint_m"]) == 40 and len(o["currents"]["moment_a_m"]["re"][0]) == 3)
+    check("salida: potencia de entrada = 0.5 Re(V I*)", close(o["input_power_w"], 0.5 * o["feed_current_a"]["re"], 1e-9))
+    json.dumps(o, allow_nan=False)
 
     # 9. Input validation
     for bad, why in ((dict(free_dipole(), bogus=1), "clave desconocida"), (dict(free_dipole(), frequencies_mhz=[-1]), "frecuencia negativa"),

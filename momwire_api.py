@@ -20,16 +20,14 @@ import numpy as np
 import momwire
 from momwire._far_readout import Ground, pattern_fields
 from momwire._wire_loading import DistributedRLC
-from momwire.bspline import BSplineSolver
 from momwire.deck import BASES, build_solver, parse
 from momwire.deck._solver import port_kwargs
 
-SCHEMA = "momwire-api-2"
+SCHEMA = "momwire-api-3"
 C = 299792458.0
 
-# Roster of Momwire's own bases (momwire.deck.BASES), plus the cubic B-spline,
-# which the deck seam does not name but the constructor serves (degree 1..3).
-SOLVERS = tuple(BASES) + ("bs3",)
+# Solvers exposed in this stage: Momwire's own BS2 and Razor2P bases (momwire.deck.BASES).
+SOLVERS = ("bs2", "razor2p")
 
 KEYS = {"wires", "n_per_edge_per_wire", "feed_wire_index", "feed_arclength",
         "wire_radius", "wire_conductivity", "insulation_radius", "insulation_eps_r",
@@ -49,10 +47,7 @@ def version():
 
 def solver_entry(basis):
     """(class, fixed kwargs) of one solver name."""
-    if basis == "bs3":
-        cls, kw = BASES["bs2"]
-        return cls, {**kw, "degree": 3}
-    if basis not in BASES:
+    if basis not in SOLVERS:
         raise ValueError("Unknown solver %r; available: %s" % (basis, ", ".join(SOLVERS)))
     cls, kw = BASES[basis]
     return cls, dict(kw)
@@ -146,13 +141,26 @@ def solve(model, basis):
             # The constructors default to a single 1 V peak voltage feed.
             pin = 0.5 * (1 / z).real
             mid, moment, _, _ = solver.element_currents(coeffs)
-            _, _, gv, gh = pattern_fields(mid, moment, 2 * math.pi * f * 1e6 / C,
-                                          theta, phi, g, ground_z, f * 1e6, pin)
+            et, ep, gv, gh = pattern_fields(mid, moment, 2 * math.pi * f * 1e6 / C,
+                                            theta, phi, g, ground_z, f * 1e6, pin)
         notes += sorted({"%g MHz: %s" % (f, str(w.message)) for w in caught})
+        db = lambda a: (10 * np.log10(np.maximum(a, 1e-20))).tolist()
         gain = 10 * np.log10(np.maximum(gv + gh, 1e-20))
-        rows.append({"frequency_mhz": f, "r_ohm": z.real, "x_ohm": z.imag,
-                     "swr": (1 + gamma) / (1 - gamma), "gain_dbi": gain.tolist(),
+        i_feed = 1 / z  # 1 V peak source
+        k = np.unravel_index(int(np.argmax(gain)), gain.shape)
+        wl = C / (f * 1e6)
+        rows.append({"frequency_mhz": f, "wavelength_m": wl, "r_ohm": z.real, "x_ohm": z.imag,
+                     "swr": (1 + gamma) / (1 - gamma), "return_loss_db": -20 * math.log10(max(gamma, 1e-12)),
+                     "reflection_coefficient": {"re": ((z - z0) / (z + z0)).real, "im": ((z - z0) / (z + z0)).imag, "abs": gamma},
+                     "feed_voltage_v": 1.0, "feed_current_a": {"re": i_feed.real, "im": i_feed.imag, "abs": abs(i_feed)},
+                     "input_power_w": pin,
+                     "gain_dbi": gain.tolist(), "gain_theta_dbi": db(gv), "gain_phi_dbi": db(gh),
+                     "e_theta": {"re": et.real.tolist(), "im": et.imag.tolist()},
+                     "e_phi": {"re": ep.real.tolist(), "im": ep.imag.tolist()},
                      "peak_gain_dbi": float(gain.max()),
+                     "peak_direction": {"theta_deg": float(theta[k[0]]), "phi_deg": float(phi[k[1]])},
+                     "currents": {"midpoint_m": np.asarray(mid).tolist(),
+                                  "moment_a_m": {"re": np.asarray(moment).real.tolist(), "im": np.asarray(moment).imag.tolist()}},
                      "elapsed_s": time.perf_counter() - t0})
     if not rows:
         raise ValueError("Empty frequency list")
