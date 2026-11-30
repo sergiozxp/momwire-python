@@ -1,150 +1,384 @@
-Collecting pyinstaller==6.16.0
-  Downloading pyinstaller-6.16.0-py3-none-win_amd64.whl.metadata (8.5 kB)
-Collecting altgraph (from pyinstaller==6.16.0)
-  Downloading altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
-Requirement already satisfied: packaging>=22.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pyinstaller==6.16.0) (26.4)
-Collecting pefile!=2024.8.26,>=2022.5.30 (from pyinstaller==6.16.0)
-  Downloading pefile-2023.2.7-py3-none-any.whl.metadata (1.4 kB)
-Collecting pyinstaller-hooks-contrib>=2025.8 (from pyinstaller==6.16.0)
-  Downloading pyinstaller_hooks_contrib-2026.10-py3-none-any.whl.metadata (16 kB)
-Collecting pywin32-ctypes>=0.2.1 (from pyinstaller==6.16.0)
-  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
-Collecting setuptools>=42.0.0 (from pyinstaller==6.16.0)
-  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
-Downloading pyinstaller-6.16.0-py3-none-win_amd64.whl (1.4 MB)
-   ---------------------------------------- 1.4/1.4 MB 12.0 MB/s  0:00:00
-Downloading pefile-2023.2.7-py3-none-any.whl (71 kB)
-Downloading pyinstaller_hooks_contrib-2026.10-py3-none-any.whl (463 kB)
-Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
-Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
-   ---------------------------------------- 876.3/876.3 kB 9.7 MB/s  0:00:00
-Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
-Installing collected packages: altgraph, setuptools, pywin32-ctypes, pyinstaller-hooks-contrib, pefile, pyinstaller
-
-Successfully installed altgraph-0.17.5 pefile-2023.2.7 pyinstaller-6.16.0 pyinstaller-hooks-contrib-2026.10 pywin32-ctypes-0.2.3 setuptools-84.2.1
-314 INFO: PyInstaller: 6.16.0, contrib hooks: 2026.10
-315 INFO: Python: 3.12.10
-340 INFO: Platform: Windows-2025Server-10.0.26100-SP0
-341 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
-342 INFO: wrote D:\a\momwire-python\momwire-python\momwire-api.spec
-1991 INFO: Module search paths (PYTHONPATH):
-['D:\\a\\momwire-python\\momwire-python',
- 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
- 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
- 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
- 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
- 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
- 'D:\\a\\momwire-python\\momwire-python']
-2297 INFO: Appending 'datas' from .spec
-2307 INFO: checking Analysis
-2307 INFO: Building Analysis because Analysis-00.toc is non existent
-2307 INFO: Looking for Python shared library...
-2307 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
-2307 INFO: Running Analysis Analysis-00.toc
-2307 INFO: Target bytecode optimization level: 0
-2307 INFO: Initializing module dependency graph...
-2316 INFO: Initializing module graph hook caches...
-2332 INFO: Analyzing modules for base_library.zip ...
-3369 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-3503 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-5176 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-6849 INFO: Caching module dependency graph...
-6887 INFO: Analyzing D:\a\momwire-python\momwire-python\momwire_api.py
-6960 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-7248 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-7250 INFO: SetuptoolsInfo: initializing cached setuptools info...
-8319 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-8389 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-8603 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-9822 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-10096 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-10187 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-12015 INFO: Processing standard module hook 'hook-scipy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-12526 INFO: Processing standard module hook 'hook-scipy.linalg.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-12940 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-14802 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-15340 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-16416 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-16934 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-17736 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
-21456 INFO: Analyzing hidden import 'momwire._accelerators_avx2'
-21456 INFO: Analyzing hidden import 'momwire._accelerators_sse2'
-21456 INFO: Analyzing hidden import 'momwire._build_jobs'
-21462 INFO: Analyzing hidden import 'momwire._couplings'
-21464 INFO: Analyzing hidden import 'momwire._near_interface_accel_avx2'
-21464 INFO: Analyzing hidden import 'momwire._near_interface_accel_sse2'
-21464 INFO: Analyzing hidden import 'momwire._near_interface_point_accel_avx2'
-21466 INFO: Analyzing hidden import 'momwire._near_interface_point_accel_sse2'
-21466 INFO: Analyzing hidden import 'momwire.dropin._legacy'
-21468 INFO: Analyzing hidden import 'momwire.dropin.nec2c.__main__'
-21512 INFO: Analyzing hidden import 'momwire.dropin.nec5.__main__'
-21514 INFO: Analyzing hidden import 'momwire.eznec'
-21514 INFO: Analyzing hidden import 'momwire.eznec.__main__'
-21516 ERROR: Hidden import 'momwire.eznec.__main__' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._gmo'
-21516 ERROR: Hidden import 'momwire.eznec._gmo' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._nec4'
-21516 ERROR: Hidden import 'momwire.eznec._nec4' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._nec4_printout'
-21516 ERROR: Hidden import 'momwire.eznec._nec4_printout' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._printout'
-21516 ERROR: Hidden import 'momwire.eznec._printout' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._resident'
-21516 ERROR: Hidden import 'momwire.eznec._resident' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._serve'
-21516 ERROR: Hidden import 'momwire.eznec._serve' not found
-21516 INFO: Analyzing hidden import 'momwire.eznec._shell'
-21517 ERROR: Hidden import 'momwire.eznec._shell' not found
-21517 INFO: Analyzing hidden import 'momwire.portal'
-21518 INFO: Analyzing hidden import 'momwire.portal.__main__'
-21518 ERROR: Hidden import 'momwire.portal.__main__' not found
-21518 INFO: Analyzing hidden import 'momwire.portal._nec2d'
-21518 ERROR: Hidden import 'momwire.portal._nec2d' not found
-21518 INFO: Analyzing hidden import 'momwire.portal._portal'
-21518 ERROR: Hidden import 'momwire.portal._portal' not found
-21518 INFO: Analyzing hidden import 'momwire.portal._shared'
-21520 ERROR: Hidden import 'momwire.portal._shared' not found
-21520 INFO: Analyzing hidden import 'momwire.serve._worker'
-21524 INFO: Processing module hooks (post-graph stage)...
-21533 WARNING: Hidden import "scipy._lib.array_api_compat.numpy.fft" not found!
-21546 WARNING: Hidden import "scipy.special._cdflib" not found!
-21609 INFO: Performing binary vs. data reclassification (321 entries)
-21629 INFO: Looking for ctypes DLLs
-21825 INFO: Analyzing run-time hooks ...
-21831 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-21833 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-21835 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
-21863 INFO: Creating base_library.zip...
-21883 INFO: Looking for dynamic libraries
-23221 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\scipy.libs', 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\numpy.libs', 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\momwire.libs']
-23221 INFO: Extra DLL search directories (PATH): []
-25174 WARNING: Library not found: could not resolve 'api-ms-win-core-path-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.dll'.
-25201 INFO: Warnings written to D:\a\momwire-python\momwire-python\build\momwire-api\warn-momwire-api.txt
-25288 INFO: Graph cross-reference written to D:\a\momwire-python\momwire-python\build\momwire-api\xref-momwire-api.html
-25336 INFO: checking PYZ
-25336 INFO: Building PYZ because PYZ-00.toc is non existent
-25336 INFO: Building PYZ (ZlibArchive) D:\a\momwire-python\momwire-python\build\momwire-api\PYZ-00.pyz
-26550 INFO: Building PYZ (ZlibArchive) D:\a\momwire-python\momwire-python\build\momwire-api\PYZ-00.pyz completed successfully.
-26584 INFO: checking PKG
-26584 INFO: Building PKG because PKG-00.toc is non existent
-26584 INFO: Building PKG (CArchive) momwire-api.pkg
-26612 INFO: Building PKG (CArchive) momwire-api.pkg completed successfully.
-26612 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
-26612 INFO: checking EXE
-26612 INFO: Building EXE because EXE-00.toc is non existent
-26612 INFO: Building EXE from EXE-00.toc
-26612 INFO: Copying bootloader EXE to D:\a\momwire-python\momwire-python\build\momwire-api\momwire-api.exe
-26616 INFO: Copying icon to EXE
-26618 INFO: Copying 0 resources to EXE
-26618 INFO: Embedding manifest in EXE
-26620 INFO: Appending PKG archive to EXE
-26628 INFO: Fixing EXE headers
-26745 INFO: Building EXE from EXE-00.toc completed successfully.
-26753 INFO: checking COLLECT
-26753 INFO: Building COLLECT because COLLECT-00.toc is non existent
-26753 INFO: Building COLLECT COLLECT-00.toc
-27125 INFO: Building COLLECT COLLECT-00.toc completed successfully.
-27135 INFO: Build complete! The results are available in: D:\a\momwire-python\momwire-python\dist
+23215 INFO: Analyzing hidden import 'scipy.sparse.tests.test_array_api'
+23230 INFO: Analyzing hidden import 'scipy.sparse.tests.test_common1d'
+23245 INFO: Analyzing hidden import 'scipy.sparse.tests.test_construct'
+23295 INFO: Analyzing hidden import 'scipy.sparse.tests.test_coo'
+23350 INFO: Analyzing hidden import 'scipy.sparse.tests.test_csc'
+23356 INFO: Analyzing hidden import 'scipy.sparse.tests.test_csr'
+23366 INFO: Analyzing hidden import 'scipy.sparse.tests.test_dok'
+23374 INFO: Analyzing hidden import 'scipy.sparse.tests.test_extract'
+23378 INFO: Analyzing hidden import 'scipy.sparse.tests.test_indexing1d'
+23400 INFO: Analyzing hidden import 'scipy.sparse.tests.test_matrix_io'
+23404 INFO: Analyzing hidden import 'scipy.sparse.tests.test_minmax1d'
+23410 INFO: Analyzing hidden import 'scipy.sparse.tests.test_sparsetools'
+23419 INFO: Analyzing hidden import 'scipy.sparse.tests.test_spfuncs'
+23424 INFO: Analyzing hidden import 'scipy.sparse.tests.test_sputils'
+23440 INFO: Analyzing hidden import 'scipy.spatial.tests'
+23440 INFO: Analyzing hidden import 'scipy.spatial.tests.test__plotutils'
+23444 INFO: Analyzing hidden import 'scipy.spatial.tests.test__procrustes'
+23448 INFO: Analyzing hidden import 'scipy.spatial.tests.test_distance'
+23538 INFO: Analyzing hidden import 'scipy.spatial.tests.test_hausdorff'
+23544 INFO: Analyzing hidden import 'scipy.spatial.tests.test_kdtree'
+23603 INFO: Analyzing hidden import 'scipy.spatial.tests.test_qhull'
+23643 INFO: Analyzing hidden import 'scipy.spatial.tests.test_slerp'
+23654 INFO: Analyzing hidden import 'scipy.spatial.tests.test_spherical_voronoi'
+23667 INFO: Analyzing hidden import 'scipy.spatial.transform.tests'
+23667 INFO: Analyzing hidden import 'scipy.spatial.transform.tests.test_rigid_transform'
+23728 INFO: Analyzing hidden import 'scipy.spatial.transform.tests.test_rotation'
+23847 INFO: Analyzing hidden import 'scipy.spatial.transform.tests.test_rotation_groups'
+23855 INFO: Analyzing hidden import 'scipy.spatial.transform.tests.test_rotation_spline'
+23861 INFO: Analyzing hidden import 'scipy.special._add_newdocs'
+23871 INFO: Analyzing hidden import 'scipy.special._mptestutils'
+23891 INFO: Analyzing hidden import 'scipy.special._precompute'
+23891 INFO: Analyzing hidden import 'scipy.special._precompute.cosine_cdf'
+23893 INFO: Analyzing hidden import 'scipy.special._precompute.expn_asy'
+23895 INFO: Analyzing hidden import 'scipy.special._precompute.gammainc_asy'
+23901 INFO: Analyzing hidden import 'scipy.special._precompute.gammainc_data'
+23903 INFO: Analyzing hidden import 'scipy.special._precompute.hyp2f1_data'
+23943 INFO: Analyzing hidden import 'scipy.special._precompute.lambertw'
+23946 INFO: Analyzing hidden import 'scipy.special._precompute.loggamma'
+23949 INFO: Analyzing hidden import 'scipy.special._precompute.struve_convergence'
+23953 INFO: Analyzing hidden import 'scipy.special._precompute.wright_bessel'
+23962 INFO: Analyzing hidden import 'scipy.special._precompute.wright_bessel_data'
+23966 INFO: Analyzing hidden import 'scipy.special._precompute.wrightomega'
+23969 INFO: Analyzing hidden import 'scipy.special._precompute.zetac'
+23971 INFO: Analyzing hidden import 'scipy.special._test_internal'
+23971 INFO: Analyzing hidden import 'scipy.special._ufuncs_cxx'
+23971 INFO: Analyzing hidden import 'scipy.special.cython_special'
+23973 INFO: Analyzing hidden import 'scipy.special.tests.data'
+23973 INFO: Analyzing hidden import 'scipy.special.tests.test_basic'
+24162 INFO: Analyzing hidden import 'scipy.special.tests.test_bdtr'
+24168 INFO: Analyzing hidden import 'scipy.special.tests.test_boost_ufuncs'
+24171 INFO: Analyzing hidden import 'scipy.special.tests.test_boxcox'
+24175 INFO: Analyzing hidden import 'scipy.special.tests.test_cdflib'
+24199 INFO: Analyzing hidden import 'scipy.special.tests.test_cdft_asymptotic'
+24203 INFO: Analyzing hidden import 'scipy.special.tests.test_cephes_intp_cast'
+24203 INFO: Analyzing hidden import 'scipy.special.tests.test_cosine_distr'
+24205 INFO: Analyzing hidden import 'scipy.special.tests.test_cython_abi'
+24207 INFO: Analyzing hidden import 'scipy.special.tests.test_cython_special'
+24223 INFO: Analyzing hidden import 'scipy.special.tests.test_data'
+24244 INFO: Analyzing hidden import 'scipy.special.tests.test_dd'
+24245 INFO: Analyzing hidden import 'scipy.special.tests.test_digamma'
+24248 INFO: Analyzing hidden import 'scipy.special.tests.test_ellip_harm'
+24260 INFO: Analyzing hidden import 'scipy.special.tests.test_erfinv'
+24262 INFO: Analyzing hidden import 'scipy.special.tests.test_exponential_integrals'
+24266 INFO: Analyzing hidden import 'scipy.special.tests.test_extending'
+24268 INFO: Analyzing hidden import 'scipy.special.tests.test_faddeeva'
+24270 INFO: Analyzing hidden import 'scipy.special.tests.test_gamma'
+24270 INFO: Analyzing hidden import 'scipy.special.tests.test_gammainc'
+24276 INFO: Analyzing hidden import 'scipy.special.tests.test_gen_harmonic'
+24279 INFO: Analyzing hidden import 'scipy.special.tests.test_hypergeometric'
+24284 INFO: Analyzing hidden import 'scipy.special.tests.test_iv_ratio'
+24289 INFO: Analyzing hidden import 'scipy.special.tests.test_kolmogorov'
+24305 INFO: Analyzing hidden import 'scipy.special.tests.test_lambertw'
+24309 INFO: Analyzing hidden import 'scipy.special.tests.test_legendre'
+24360 INFO: Analyzing hidden import 'scipy.special.tests.test_log1mexp'
+24364 INFO: Analyzing hidden import 'scipy.special.tests.test_loggamma'
+24366 INFO: Analyzing hidden import 'scipy.special.tests.test_logit'
+24370 INFO: Analyzing hidden import 'scipy.special.tests.test_logsumexp'
+24388 INFO: Analyzing hidden import 'scipy.special.tests.test_mpmath'
+24478 INFO: Analyzing hidden import 'scipy.special.tests.test_nan_inputs'
+24481 INFO: Analyzing hidden import 'scipy.special.tests.test_ndtr'
+24484 INFO: Analyzing hidden import 'scipy.special.tests.test_ndtri_exp'
+24486 INFO: Analyzing hidden import 'scipy.special.tests.test_orthogonal'
+24524 INFO: Analyzing hidden import 'scipy.special.tests.test_orthogonal_eval'
+24536 INFO: Analyzing hidden import 'scipy.special.tests.test_owens_t'
+24540 INFO: Analyzing hidden import 'scipy.special.tests.test_pcf'
+24540 INFO: Analyzing hidden import 'scipy.special.tests.test_pdtr'
+24542 INFO: Analyzing hidden import 'scipy.special.tests.test_powm1'
+24545 INFO: Analyzing hidden import 'scipy.special.tests.test_precompute_expn_asy'
+24546 INFO: Analyzing hidden import 'scipy.special.tests.test_precompute_gammainc'
+24550 INFO: Analyzing hidden import 'scipy.special.tests.test_precompute_utils'
+24552 INFO: Analyzing hidden import 'scipy.special.tests.test_round'
+24554 INFO: Analyzing hidden import 'scipy.special.tests.test_sf_error'
+24559 INFO: Analyzing hidden import 'scipy.special.tests.test_sici'
+24560 INFO: Analyzing hidden import 'scipy.special.tests.test_specfun'
+24562 INFO: Analyzing hidden import 'scipy.special.tests.test_spence'
+24564 INFO: Analyzing hidden import 'scipy.special.tests.test_spfun_stats'
+24566 INFO: Analyzing hidden import 'scipy.special.tests.test_sph_harm'
+24570 INFO: Analyzing hidden import 'scipy.special.tests.test_spherical_bessel'
+24582 INFO: Analyzing hidden import 'scipy.special.tests.test_support_alternative_backends'
+24594 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+24623 INFO: Analyzing hidden import 'scipy.special.tests.test_trig'
+24627 INFO: Analyzing hidden import 'scipy.special.tests.test_ufunc_infra'
+24629 INFO: Analyzing hidden import 'scipy.special.tests.test_ufunc_signatures'
+24631 INFO: Analyzing hidden import 'scipy.special.tests.test_wright_bessel'
+24637 INFO: Analyzing hidden import 'scipy.special.tests.test_wrightomega'
+24641 INFO: Analyzing hidden import 'scipy.special.tests.test_zeta'
+24646 INFO: Analyzing hidden import 'scipy.stats._continued_fraction'
+24651 INFO: Analyzing hidden import 'scipy.stats._result_classes'
+24653 INFO: Analyzing hidden import 'scipy.stats._sampling'
+24677 INFO: Analyzing hidden import 'scipy.stats.sampling'
+24679 INFO: Analyzing hidden import 'scipy.stats.tests'
+24679 INFO: Analyzing hidden import 'scipy.stats.tests.common_tests'
+24699 INFO: Analyzing hidden import 'scipy.stats.tests.test_axis_nan_policy'
+24746 INFO: Analyzing hidden import 'scipy.stats.tests.test_binned_statistic'
+24765 INFO: Analyzing hidden import 'scipy.stats.tests.test_censored_data'
+24772 INFO: Analyzing hidden import 'scipy.stats.tests.test_contingency'
+24780 INFO: Analyzing hidden import 'scipy.stats.tests.test_continued_fraction'
+24788 INFO: Analyzing hidden import 'scipy.stats.tests.test_continuous'
+24878 INFO: Analyzing hidden import 'scipy.stats.tests.test_continuous_basic'
+24914 INFO: Analyzing hidden import 'scipy.stats.tests.test_continuous_fit_censored'
+24923 INFO: Analyzing hidden import 'scipy.stats.tests.test_correlation'
+24938 INFO: Analyzing hidden import 'scipy.stats.tests.test_crosstab'
+24943 INFO: Analyzing hidden import 'scipy.stats.tests.test_device_dtype'
+24950 INFO: Analyzing hidden import 'scipy.stats.tests.test_discrete_basic'
+24969 INFO: Analyzing hidden import 'scipy.stats.tests.test_discrete_distns'
+24989 INFO: Analyzing hidden import 'scipy.stats.tests.test_distributions'
+25314 INFO: Analyzing hidden import 'scipy.stats.tests.test_entropy'
+25326 INFO: Analyzing hidden import 'scipy.stats.tests.test_fast_gen_inversion'
+25340 INFO: Analyzing hidden import 'scipy.stats.tests.test_fit'
+25372 INFO: Analyzing hidden import 'scipy.stats.tests.test_hypotests'
+25440 INFO: Analyzing hidden import 'scipy.stats.tests.test_kdeoth'
+25461 INFO: Analyzing hidden import 'scipy.stats.tests.test_marray'
+25483 INFO: Analyzing hidden import 'scipy.stats.tests.test_mgc'
+25491 INFO: Analyzing hidden import 'scipy.stats.tests.test_morestats'
+25630 INFO: Analyzing hidden import 'scipy.stats.tests.test_mstats_basic'
+25711 INFO: Analyzing hidden import 'scipy.stats.tests.test_mstats_extras'
+25717 INFO: Analyzing hidden import 'scipy.stats.tests.test_multicomp'
+25729 INFO: Analyzing hidden import 'scipy.stats.tests.test_multivariate'
+25910 INFO: Analyzing hidden import 'scipy.stats.tests.test_new_distributions'
+25912 INFO: Analyzing hidden import 'scipy.stats.tests.test_odds_ratio'
+25928 INFO: Analyzing hidden import 'scipy.stats.tests.test_qmc'
+25978 INFO: Analyzing hidden import 'scipy.stats.tests.test_quantile'
+26007 INFO: Analyzing hidden import 'scipy.stats.tests.test_rank'
+26020 INFO: Analyzing hidden import 'scipy.stats.tests.test_relative_risk'
+26024 INFO: Analyzing hidden import 'scipy.stats.tests.test_resampling'
+26092 INFO: Analyzing hidden import 'scipy.stats.tests.test_sampling'
+26136 INFO: Analyzing hidden import 'scipy.stats.tests.test_sensitivity_analysis'
+26144 INFO: Analyzing hidden import 'scipy.stats.tests.test_stats'
+26548 INFO: Analyzing hidden import 'scipy.stats.tests.test_survival'
+26562 INFO: Analyzing hidden import 'scipy.stats.tests.test_tukeylambda_stats'
+26566 INFO: Analyzing hidden import 'scipy.stats.tests.test_variation'
+26573 INFO: Analyzing hidden import 'numpy._configtool'
+26575 INFO: Analyzing hidden import 'numpy._core._exceptions'
+26578 INFO: Analyzing hidden import 'numpy._core._multiarray_tests'
+26578 INFO: Analyzing hidden import 'numpy._core._operand_flag_tests'
+26578 INFO: Analyzing hidden import 'numpy._core._rational_tests'
+26580 INFO: Analyzing hidden import 'numpy._core._simd'
+26580 INFO: Analyzing hidden import 'numpy._core._struct_ufunc_tests'
+26580 INFO: Analyzing hidden import 'numpy._core._umath_tests'
+26584 INFO: Analyzing hidden import 'numpy._core.cversions'
+26584 INFO: Analyzing hidden import 'numpy._pyinstaller'
+26584 INFO: Analyzing hidden import 'numpy._pyinstaller.hook-numpy'
+26621 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+26621 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+26625 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+26634 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+26656 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+26656 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+26663 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+26663 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+26762 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+27102 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27102 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+27108 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+27110 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27110 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27110 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+27411 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27411 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+27827 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27827 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+27867 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+27883 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27883 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+27905 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+28500 INFO: Analyzing hidden import 'numpy._typing._extended_precision'
+28500 INFO: Analyzing hidden import 'numpy._utils._pep440'
+28509 INFO: Analyzing hidden import 'numpy.conftest'
+28513 INFO: Analyzing hidden import 'numpy.core._dtype'
+28513 INFO: Analyzing hidden import 'numpy.core._dtype_ctypes'
+28515 INFO: Analyzing hidden import 'numpy.core._internal'
+28515 INFO: Analyzing hidden import 'numpy.core._multiarray_umath'
+28517 INFO: Analyzing hidden import 'numpy.core.arrayprint'
+28519 INFO: Analyzing hidden import 'numpy.core.defchararray'
+28519 INFO: Analyzing hidden import 'numpy.core.einsumfunc'
+28521 INFO: Analyzing hidden import 'numpy.core.fromnumeric'
+28521 INFO: Analyzing hidden import 'numpy.core.function_base'
+28521 INFO: Analyzing hidden import 'numpy.core.getlimits'
+28523 INFO: Analyzing hidden import 'numpy.core.multiarray'
+28523 INFO: Analyzing hidden import 'numpy.core.numerictypes'
+28525 INFO: Analyzing hidden import 'numpy.core.overrides'
+28525 INFO: Analyzing hidden import 'numpy.core.records'
+28527 INFO: Analyzing hidden import 'numpy.core.shape_base'
+28527 INFO: Analyzing hidden import 'numpy.core.umath'
+28527 INFO: Analyzing hidden import 'numpy.f2py.__main__'
+28529 INFO: Analyzing hidden import 'numpy.f2py._src_pyf'
+28533 INFO: Analyzing hidden import 'numpy.fft.tests'
+28535 INFO: Analyzing hidden import 'numpy.fft.tests.test_helper'
+28539 INFO: Analyzing hidden import 'numpy.fft.tests.test_pocketfft'
+28563 INFO: Analyzing hidden import 'numpy.lib._user_array_impl'
+28572 INFO: Analyzing hidden import 'numpy.lib.tests'
+28572 INFO: Analyzing hidden import 'numpy.lib.tests.test__datasource'
+28580 INFO: Analyzing hidden import 'numpy.lib.tests.test__iotools'
+28589 INFO: Analyzing hidden import 'numpy.lib.tests.test__version'
+28591 INFO: Analyzing hidden import 'numpy.lib.tests.test_array_utils'
+28593 INFO: Analyzing hidden import 'numpy.lib.tests.test_arraypad'
+28637 INFO: Analyzing hidden import 'numpy.lib.tests.test_arraysetops'
+28675 INFO: Analyzing hidden import 'numpy.lib.tests.test_arrayterator'
+28678 INFO: Analyzing hidden import 'numpy.lib.tests.test_format'
+28698 INFO: Analyzing hidden import 'numpy.lib.tests.test_function_base'
+28877 INFO: Analyzing hidden import 'numpy.lib.tests.test_histograms'
+28904 INFO: Analyzing hidden import 'numpy.lib.tests.test_index_tricks'
+28925 INFO: Analyzing hidden import 'numpy.lib.tests.test_io'
+29017 INFO: Analyzing hidden import 'numpy.lib.tests.test_loadtxt'
+29053 INFO: Analyzing hidden import 'numpy.lib.tests.test_mixins'
+29060 INFO: Analyzing hidden import 'numpy.lib.tests.test_nanfunctions'
+29110 INFO: Analyzing hidden import 'numpy.lib.tests.test_packbits'
+29122 INFO: Analyzing hidden import 'numpy.lib.tests.test_polynomial'
+29134 INFO: Analyzing hidden import 'numpy.lib.tests.test_recfunctions'
+29169 INFO: Analyzing hidden import 'numpy.lib.tests.test_regression'
+29176 INFO: Analyzing hidden import 'numpy.lib.tests.test_shape_base'
+29203 INFO: Analyzing hidden import 'numpy.lib.tests.test_stride_tricks'
+29227 INFO: Analyzing hidden import 'numpy.lib.tests.test_twodim_base'
+29245 INFO: Analyzing hidden import 'numpy.lib.tests.test_type_check'
+29259 INFO: Analyzing hidden import 'numpy.lib.tests.test_ufunclike'
+29264 INFO: Analyzing hidden import 'numpy.lib.tests.test_utils'
+29266 INFO: Analyzing hidden import 'numpy.lib.user_array'
+29266 INFO: Analyzing hidden import 'numpy.linalg.lapack_lite'
+29270 INFO: Analyzing hidden import 'numpy.linalg.tests'
+29270 INFO: Analyzing hidden import 'numpy.linalg.tests.test_deprecations'
+29272 INFO: Analyzing hidden import 'numpy.linalg.tests.test_linalg'
+29354 INFO: Analyzing hidden import 'numpy.linalg.tests.test_regression'
+29363 INFO: Analyzing hidden import 'numpy.ma.tests'
+29363 INFO: Analyzing hidden import 'numpy.ma.tests.test_arrayobject'
+29365 INFO: Analyzing hidden import 'numpy.ma.tests.test_core'
+29592 INFO: Analyzing hidden import 'numpy.ma.tests.test_deprecations'
+29596 INFO: Analyzing hidden import 'numpy.ma.tests.test_extras'
+29677 INFO: Analyzing hidden import 'numpy.ma.tests.test_mrecords'
+29695 INFO: Analyzing hidden import 'numpy.ma.tests.test_old_ma'
+29733 INFO: Analyzing hidden import 'numpy.ma.tests.test_regression'
+29737 INFO: Analyzing hidden import 'numpy.ma.tests.test_subclassing'
+29751 INFO: Analyzing hidden import 'numpy.matrixlib.tests'
+29752 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_defmatrix'
+29769 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_interaction'
+29779 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_masked_matrix'
+29789 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_matrix_linalg'
+29791 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_multiarray'
+29793 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_numeric'
+29793 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_regression'
+29795 INFO: Analyzing hidden import 'numpy.polynomial.tests'
+29797 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_chebyshev'
+29817 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_classes'
+29838 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_hermite'
+29857 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_hermite_e'
+29876 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_laguerre'
+29893 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_legendre'
+29913 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_polynomial'
+29936 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_polyutils'
+29941 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_printing'
+29952 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_symbol'
+29958 INFO: Analyzing hidden import 'numpy.random.tests'
+29958 INFO: Analyzing hidden import 'numpy.random.tests.data'
+29960 INFO: Analyzing hidden import 'numpy.random.tests.test_direct'
+29979 INFO: Analyzing hidden import 'numpy.random.tests.test_extending'
+29990 INFO: Analyzing hidden import 'numpy.random.tests.test_generator_mt19937'
+30083 INFO: Analyzing hidden import 'numpy.random.tests.test_generator_mt19937_regressions'
+30091 INFO: Analyzing hidden import 'numpy.random.tests.test_random'
+30146 INFO: Analyzing hidden import 'numpy.random.tests.test_randomstate'
+30215 INFO: Analyzing hidden import 'numpy.random.tests.test_randomstate_regression'
+30222 INFO: Analyzing hidden import 'numpy.random.tests.test_regression'
+30228 INFO: Analyzing hidden import 'numpy.random.tests.test_seed_sequence'
+30231 INFO: Analyzing hidden import 'numpy.random.tests.test_smoke'
+30259 INFO: Analyzing hidden import 'numpy.testing.print_coercion_tables'
+30264 INFO: Analyzing hidden import 'numpy.testing.tests'
+30266 INFO: Analyzing hidden import 'numpy.testing.tests.test_utils'
+30325 INFO: Analyzing hidden import 'numpy.tests'
+30327 INFO: Analyzing hidden import 'numpy.tests.test__all__'
+30327 INFO: Analyzing hidden import 'numpy.tests.test_configtool'
+30331 INFO: Analyzing hidden import 'numpy.tests.test_ctypeslib'
+30378 INFO: Analyzing hidden import 'numpy.tests.test_lazyloading'
+30379 INFO: Analyzing hidden import 'numpy.tests.test_matlib'
+30382 INFO: Analyzing hidden import 'numpy.tests.test_numpy_config'
+30383 INFO: Analyzing hidden import 'numpy.tests.test_numpy_version'
+30384 INFO: Analyzing hidden import 'numpy.tests.test_public_api'
+30395 INFO: Analyzing hidden import 'numpy.tests.test_reloading'
+30397 INFO: Analyzing hidden import 'numpy.tests.test_scripts'
+30399 INFO: Analyzing hidden import 'numpy.tests.test_warnings'
+30402 INFO: Analyzing hidden import 'numpy.typing.mypy_plugin'
+30405 INFO: Analyzing hidden import 'numpy.typing.tests'
+30406 INFO: Analyzing hidden import 'numpy.typing.tests.test_isfile'
+30406 INFO: Analyzing hidden import 'numpy.typing.tests.test_runtime'
+30410 INFO: Analyzing hidden import 'numpy.typing.tests.test_typing'
+30416 INFO: Analyzing hidden import 'momwire._accelerators_avx2'
+30416 INFO: Analyzing hidden import 'momwire._accelerators_sse2'
+30416 INFO: Analyzing hidden import 'momwire._build_jobs'
+30418 INFO: Analyzing hidden import 'momwire._couplings'
+30420 INFO: Analyzing hidden import 'momwire._near_interface_accel_avx2'
+30422 INFO: Analyzing hidden import 'momwire._near_interface_accel_sse2'
+30422 INFO: Analyzing hidden import 'momwire._near_interface_point_accel_avx2'
+30422 INFO: Analyzing hidden import 'momwire._near_interface_point_accel_sse2'
+30422 INFO: Analyzing hidden import 'momwire.dropin._legacy'
+30425 INFO: Analyzing hidden import 'momwire.dropin.nec2c.__main__'
+30458 INFO: Analyzing hidden import 'momwire.dropin.nec5.__main__'
+30460 INFO: Analyzing hidden import 'momwire.eznec'
+30460 INFO: Analyzing hidden import 'momwire.eznec.__main__'
+30460 ERROR: Hidden import 'momwire.eznec.__main__' not found
+30460 INFO: Analyzing hidden import 'momwire.eznec._gmo'
+30460 ERROR: Hidden import 'momwire.eznec._gmo' not found
+30461 INFO: Analyzing hidden import 'momwire.eznec._nec4'
+30461 ERROR: Hidden import 'momwire.eznec._nec4' not found
+30461 INFO: Analyzing hidden import 'momwire.eznec._nec4_printout'
+30461 ERROR: Hidden import 'momwire.eznec._nec4_printout' not found
+30462 INFO: Analyzing hidden import 'momwire.eznec._printout'
+30462 ERROR: Hidden import 'momwire.eznec._printout' not found
+30462 INFO: Analyzing hidden import 'momwire.eznec._resident'
+30462 ERROR: Hidden import 'momwire.eznec._resident' not found
+30462 INFO: Analyzing hidden import 'momwire.eznec._serve'
+30462 ERROR: Hidden import 'momwire.eznec._serve' not found
+30462 INFO: Analyzing hidden import 'momwire.eznec._shell'
+30462 ERROR: Hidden import 'momwire.eznec._shell' not found
+30462 INFO: Analyzing hidden import 'momwire.portal'
+30463 INFO: Analyzing hidden import 'momwire.portal.__main__'
+30463 ERROR: Hidden import 'momwire.portal.__main__' not found
+30464 INFO: Analyzing hidden import 'momwire.portal._nec2d'
+30464 ERROR: Hidden import 'momwire.portal._nec2d' not found
+30464 INFO: Analyzing hidden import 'momwire.portal._portal'
+30464 ERROR: Hidden import 'momwire.portal._portal' not found
+30464 INFO: Analyzing hidden import 'momwire.portal._shared'
+30464 ERROR: Hidden import 'momwire.portal._shared' not found
+30464 INFO: Analyzing hidden import 'momwire.serve._worker'
+30469 INFO: Processing module hooks (post-graph stage)...
+30476 WARNING: Hidden import "scipy._lib.array_api_compat.numpy.fft" not found!
+30476 WARNING: Hidden import "scipy.special._cdflib" not found!
+30581 INFO: Performing binary vs. data reclassification (329 entries)
+30596 INFO: Looking for ctypes DLLs
+30790 INFO: Analyzing run-time hooks ...
+30799 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+30802 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+30804 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+30806 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+30837 INFO: Creating base_library.zip...
+30855 INFO: Looking for dynamic libraries
+32236 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\momwire.libs', 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\numpy.libs', 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\scipy.libs']
+32236 INFO: Extra DLL search directories (PATH): []
+33904 WARNING: Library not found: could not resolve 'api-ms-win-core-path-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.dll'.
+33935 INFO: Warnings written to D:\a\momwire-python\momwire-python\build\momwire-api\warn-momwire-api.txt
+34080 INFO: Graph cross-reference written to D:\a\momwire-python\momwire-python\build\momwire-api\xref-momwire-api.html
+34133 INFO: checking PYZ
+34133 INFO: Building PYZ because PYZ-00.toc is non existent
+34133 INFO: Building PYZ (ZlibArchive) D:\a\momwire-python\momwire-python\build\momwire-api\PYZ-00.pyz
+36125 INFO: Building PYZ (ZlibArchive) D:\a\momwire-python\momwire-python\build\momwire-api\PYZ-00.pyz completed successfully.
+36165 INFO: checking PKG
+36165 INFO: Building PKG because PKG-00.toc is non existent
+36165 INFO: Building PKG (CArchive) momwire-api.pkg
+36200 INFO: Building PKG (CArchive) momwire-api.pkg completed successfully.
+36202 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+36202 INFO: checking EXE
+36202 INFO: Building EXE because EXE-00.toc is non existent
+36202 INFO: Building EXE from EXE-00.toc
+36202 INFO: Copying bootloader EXE to D:\a\momwire-python\momwire-python\build\momwire-api\momwire-api.exe
+36204 INFO: Copying icon to EXE
+36206 INFO: Copying 0 resources to EXE
+36206 INFO: Embedding manifest in EXE
+36208 INFO: Appending PKG archive to EXE
+36220 INFO: Fixing EXE headers
+36337 INFO: Building EXE from EXE-00.toc completed successfully.
+36342 INFO: checking COLLECT
+36342 INFO: Building COLLECT because COLLECT-00.toc is non existent
+36342 INFO: Building COLLECT COLLECT-00.toc
+36683 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+36692 INFO: Build complete! The results are available in: D:\a\momwire-python\momwire-python\dist
 Traceback (most recent call last):
   File "momwire_api.py", line 20, in <module>
     import momwire
@@ -163,4 +397,4 @@ Traceback (most recent call last):
   File "pyimod02_importers.py", line 457, in exec_module
   File "scipy\_external\array_api_compat\numpy\__init__.py", line 25, in <module>
 ModuleNotFoundError: No module named 'scipy._external.array_api_compat.numpy.fft'
-[PYI-3752:ERROR] Failed to execute script 'momwire_api' due to unhandled exception!
+[PYI-4012:ERROR] Failed to execute script 'momwire_api' due to unhandled exception!
