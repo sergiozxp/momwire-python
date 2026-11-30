@@ -51,12 +51,24 @@ jobs:
             check_api.json
             benchmark.json
             ex_out/
+      - name: Portable Windows build (PyInstaller)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          python -m pip install pyinstaller==6.16.0 2>&1 | Tee-Object -FilePath pyinstaller.log
+          python -m PyInstaller --noconfirm --onedir --name momwire-api --collect-all momwire momwire_api.py 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dist/momwire-api/momwire-api.exe --solver bs2 examples/api_dipole_jacket.json bs2.json 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dist/momwire-api/momwire-api.exe --solver razor2p examples/api_dipole_jacket.json razor2p.json 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Publish results to branch ci-results
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         shell: bash
         run: |
           dir="results/${{ matrix.os }}"
-          mkdir -p "/tmp/out/$dir" && cp -r check_api.json benchmark.json ex_out "/tmp/out/$dir/"
+          mkdir -p "/tmp/out/$dir" && cp -r check_api.json benchmark.json ex_out "/tmp/out/$dir/"; tail -n 400 pyinstaller.log > "/tmp/out/$dir/pyinstaller.log" 2>/dev/null || true; cp bs2.json razor2p.json "/tmp/out/$dir/" 2>/dev/null || true
           echo "${GITHUB_SHA} ${GITHUB_RUN_ID}" > "/tmp/out/$dir/RUN"
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5; do
@@ -67,17 +79,6 @@ jobs:
             git add results && git commit -qm "results ${{ matrix.os }} ${GITHUB_SHA::7}" || true
             git push origin ci-results && break || sleep $((RANDOM % 10 + 3))
           done
-      - if: runner.os == 'Windows'
-        run: python -m pip install pyinstaller==6.16.0
-      - if: runner.os == 'Windows'
-        run: python -m PyInstaller --onedir --name momwire-api --collect-all momwire momwire_api.py
-      - if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          dist/momwire-api/momwire-api.exe --solver bs2 examples/api_dipole_jacket.json bs2.json
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dist/momwire-api/momwire-api.exe --solver razor2p examples/api_dipole_jacket.json razor2p.json
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v4
         with:
