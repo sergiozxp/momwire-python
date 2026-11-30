@@ -22,6 +22,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip -qr momwire-python-api.zip momwire_api.py requirements-api.txt docs/direct-api.md examples tests
+          zip -qr momwire-python-api.zip momwire_api.py requirements-api.txt docs/direct-api.md examples tests -x "*__pycache__*" "*.pyc"
           gh release create "$GITHUB_REF_NAME" momwire-python-api.zip \
             --title "API directa de Momwire 0.99.0 — BS2 y Razor2P (Ubuntu)" --notes-file docs/RELEASE_NOTES.md
