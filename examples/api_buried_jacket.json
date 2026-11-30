@@ -1,0 +1,14 @@
+{
+  "wires": [[[-10, 0, -0.5], [10, 0, -0.5]]],
+  "n_per_edge_per_wire": [[40]],
+  "feed_wire_index": 0,
+  "feed_arclength": 10.0,
+  "wire_radius": 0.0015,
+  "wire_conductivity": 58000000,
+  "insulation_radius": 0.0035,
+  "insulation_eps_r": 3.0,
+  "ground": {"kind": "sommerfeld", "eps_r": 13, "sigma": 0.005},
+  "frequencies_mhz": [3.5],
+  "theta_deg": [0, 30, 60, 90],
+  "phi_deg": [0, 90]
+}

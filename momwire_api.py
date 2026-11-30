@@ -1,111 +1,191 @@
-"""Experimental direct Momwire API, single voltage feed, SI units."""
+"""Direct Momwire Python API (JSON in, JSON out), SI units, one voltage feed.
+
+Reuses Momwire's own solver classes and far-field readout; nothing electromagnetic
+is reimplemented here.  A JSON model is turned into the keyword arguments of the
+solver constructors that Momwire's deck front ends use, so every feature the
+constructor accepts (conductivity, dielectric jackets, distributed RLC, junctions,
+reflection-coefficient / Sommerfeld / PEC ground, buried wires) is reachable without
+going through a NEC dialect reader.  Features a solver does not serve are refused
+with the solver's own capability sentence rather than ignored.
+"""
 import argparse
 import json
 import math
 import time
+import warnings
+from importlib import metadata
 from pathlib import Path
+
 import numpy as np
 import momwire
-from momwire.bspline import BSplineSolver
-from momwire.razor import RazorSolver
 from momwire._far_readout import Ground, pattern_fields
-from momwire.deck import parse, build_solver
+from momwire._wire_loading import DistributedRLC
+from momwire.bspline import BSplineSolver
+from momwire.deck import BASES, build_solver, parse
+from momwire.deck._solver import port_kwargs
 
-VERSION = "0.99.0"
+SCHEMA = "momwire-api-2"
 C = 299792458.0
 
-def solve(model, basis):
-    allowed = {"wires", "n_per_edge_per_wire", "feed_wire_index", "feed_arclength",
-               "wire_radius", "wire_conductivity", "insulation_radius",
-               "insulation_eps_r", "insulation_loss_tangent", "ground",
-               "frequencies_mhz", "theta_deg", "phi_deg", "reference_ohm"}
-    if set(model) - allowed:
-        raise ValueError("Unknown model keys: " + str(set(model) - allowed))
-    kw = {k: model[k] for k in allowed & model.keys()
-          if k not in {"ground", "frequencies_mhz", "theta_deg", "phi_deg", "reference_ohm"}}
-    kw["wires"] = [np.asarray(w, dtype=float) for w in kw["wires"]]
-    kw["exact_kernel"] = "auto"
-    ground = model.get("ground", {"kind": "free"})
-    kind = ground["kind"]
+# Roster of Momwire's own bases (momwire.deck.BASES), plus the cubic B-spline,
+# which the deck seam does not name but the constructor serves (degree 1..3).
+SOLVERS = tuple(BASES) + ("bs3",)
+
+KEYS = {"wires", "n_per_edge_per_wire", "feed_wire_index", "feed_arclength",
+        "wire_radius", "wire_conductivity", "insulation_radius", "insulation_eps_r",
+        "insulation_loss_tangent", "distributed_rlc", "junctions", "extended_kernel",
+        "ground", "frequencies_mhz", "theta_deg", "phi_deg", "reference_ohm"}
+PASS_THROUGH = ("n_per_edge_per_wire", "feed_wire_index", "feed_arclength", "wire_radius",
+                "wire_conductivity", "insulation_radius", "insulation_eps_r",
+                "insulation_loss_tangent")
+
+
+def version():
+    try:
+        return metadata.version("momwire")
+    except metadata.PackageNotFoundError:
+        return getattr(momwire, "__version__", None)
+
+
+def solver_entry(basis):
+    """(class, fixed kwargs) of one solver name."""
+    if basis == "bs3":
+        cls, kw = BASES["bs2"]
+        return cls, {**kw, "degree": 3}
+    if basis not in BASES:
+        raise ValueError("Unknown solver %r; available: %s" % (basis, ", ".join(SOLVERS)))
+    cls, kw = BASES[basis]
+    return cls, dict(kw)
+
+
+def _ground(ground, kw):
+    kind = ground.get("kind", "free")
+    extra = set(ground) - {"kind", "eps_r", "sigma"}
+    if extra:
+        raise ValueError("Unknown ground keys: " + str(sorted(extra)))
     if kind == "free":
-        g = Ground("free")
-    elif kind == "pec":
-        kw["ground_z"] = 0.0
-        g = Ground("pec")
-    elif kind == "sommerfeld":
-        eps, sigma = float(ground["eps_r"]), float(ground["sigma"])
-        kw.update(ground_z=0.0, ground_eps=(eps, sigma), ground_model="sommerfeld")
-        g = Ground("sommerfeld", eps, sigma)
-    else:
-        raise ValueError("Unsupported ground")
-    if basis == "bs2":
-        cls = BSplineSolver
-        kw["degree"] = 2
-    else:
-        cls = RazorSolver
-        kw["nec5_quadrature"] = True
+        return Ground("free"), kind
+    kw["ground_z"] = 0.0
+    if kind == "pec":
+        return Ground("pec"), kind
+    if kind not in ("reflection", "sommerfeld"):
+        raise ValueError("Unsupported ground kind %r (free, pec, reflection, sommerfeld)" % kind)
+    eps, sigma = float(ground["eps_r"]), float(ground["sigma"])
+    kw["ground_eps"] = (eps, sigma)
+    if kind == "sommerfeld":
+        kw["ground_model"] = "sommerfeld"
+    return Ground("sommerfeld" if kind == "sommerfeld" else "refl", eps, sigma), kind
+
+
+def _check_features(cls, kw, wires, kind):
+    cap = cls.capabilities
+    if any(float(w[:, 2].min()) < 0 for w in wires) and kind != "free" and not cap.buried:
+        raise ValueError("wires below the ground plane: " + cap.refusal("buried"))
+    loading = any(kw.get(k) is not None for k in
+                  ("wire_conductivity", "insulation_radius", "distributed_rlc"))
+    if loading and not cap.wire_loading:
+        raise ValueError("wire loading / insulation: " + cap.refusal("wire_loading"))
+    if (kw.get("extended_kernel") and not cap.extended_kernel):
+        raise ValueError("extended_kernel: " + cap.refusal("extended_kernel"))
+
+
+def build_kwargs(model, basis):
+    """Constructor kwargs (without wavelength) for ``model`` on ``basis``."""
+    if set(model) - KEYS:
+        raise ValueError("Unknown model keys: " + str(sorted(set(model) - KEYS)))
+    for needed in ("wires", "n_per_edge_per_wire", "frequencies_mhz"):
+        if needed not in model:
+            raise ValueError("Missing model key: " + needed)
+    cls, kw = solver_entry(basis)
+    wires = [np.asarray(w, dtype=float) for w in model["wires"]]
+    kw["wires"] = wires
+    for k in PASS_THROUGH:
+        if model.get(k) is not None:  # JSON null means "not set" (some solvers refuse the key itself)
+            kw[k] = model[k]
+    if "distributed_rlc" in model:
+        kw["distributed_rlc"] = [None if d is None else DistributedRLC(**d)
+                                 for d in model["distributed_rlc"]]
+    if model.get("extended_kernel"):
+        kw["extended_kernel"] = True
+    kw.update(port_kwargs(cls, junctions=[[tuple(e) for e in j] for j in model["junctions"]]
+                          if model.get("junctions") else None))
+    g, kind = _ground(model.get("ground", {"kind": "free"}), kw)
+    _check_features(cls, kw, wires, kind)
+    return cls, kw, g, kind
+
+
+def solve(model, basis):
+    cls, kw, g, kind = build_kwargs(model, basis)
     z0 = float(model.get("reference_ohm", 50))
     if not math.isfinite(z0) or z0 <= 0:
         raise ValueError("Invalid reference impedance")
     theta = np.asarray(model.get("theta_deg", list(range(0, 181 if kind == "free" else 91, 5))), dtype=float)
     phi = np.asarray(model.get("phi_deg", list(range(0, 361, 10))), dtype=float)
     if (theta.ndim != 1 or phi.ndim != 1 or not theta.size or not phi.size
-        or not np.isfinite(theta).all() or not np.isfinite(phi).all()
-        or (theta < 0).any() or (theta > (180 if kind == "free" else 90)).any()):
+            or not np.isfinite(theta).all() or not np.isfinite(phi).all()
+            or (theta < 0).any() or (theta > (180 if kind == "free" else 90)).any()):
         raise ValueError("Invalid angular grid")
-    rows = []
+    ground_z = 0.0 if kind != "free" else None
+    rows, notes = [], []
     start = time.perf_counter()
     for f in model["frequencies_mhz"]:
         f = float(f)
         if not math.isfinite(f) or f <= 0:
             raise ValueError("Invalid frequency")
-        solver = cls(**kw, wavelength=C/(f*1e6))
-        z, coeffs = solver.compute_impedance()
-        z = complex(np.asarray(z).reshape(-1)[0])
-        if not math.isfinite(z.real) or not math.isfinite(z.imag) or z.real <= 0:
-            raise ValueError("Non-passive or nonfinite impedance")
-        gamma = abs((z-z0)/(z+z0))
-        if gamma >= 1:
-            raise ValueError("Invalid reflection coefficient")
-        # The constructors default to a single 1 V peak voltage feed.
-        pin = 0.5 * (1/z).real
-        mid, moment, _, _ = solver.element_currents(coeffs)
-        _, _, gv, gh = pattern_fields(mid, moment, 2*math.pi*f*1e6/C,
-                                      theta, phi, g, 0.0, f*1e6, pin)
-        gain = 10*np.log10(np.maximum(gv+gh, 1e-20))
+        t0 = time.perf_counter()
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            solver = cls(**kw, wavelength=C / (f * 1e6))
+            z, coeffs = solver.compute_impedance()
+            z = complex(np.asarray(z).reshape(-1)[0])
+            if not math.isfinite(z.real) or not math.isfinite(z.imag) or z.real <= 0:
+                raise ValueError("Non-passive or nonfinite impedance at %g MHz" % f)
+            gamma = abs((z - z0) / (z + z0))
+            if gamma >= 1:
+                raise ValueError("Invalid reflection coefficient at %g MHz" % f)
+            # The constructors default to a single 1 V peak voltage feed.
+            pin = 0.5 * (1 / z).real
+            mid, moment, _, _ = solver.element_currents(coeffs)
+            _, _, gv, gh = pattern_fields(mid, moment, 2 * math.pi * f * 1e6 / C,
+                                          theta, phi, g, ground_z, f * 1e6, pin)
+        notes += sorted({"%g MHz: %s" % (f, str(w.message)) for w in caught})
+        gain = 10 * np.log10(np.maximum(gv + gh, 1e-20))
         rows.append({"frequency_mhz": f, "r_ohm": z.real, "x_ohm": z.imag,
-                     "swr": (1+gamma)/(1-gamma), "gain_dbi": gain.tolist(),
-                     "peak_gain_dbi": float(gain.max())})
+                     "swr": (1 + gamma) / (1 - gamma), "gain_dbi": gain.tolist(),
+                     "peak_gain_dbi": float(gain.max()),
+                     "elapsed_s": time.perf_counter() - t0})
     if not rows:
         raise ValueError("Empty frequency list")
-    return {"schema": "momwire-api-experimental-1", "momwire_version": VERSION,
+    return {"schema": SCHEMA, "momwire_version": version(),
             "solver": basis, "accelerated": bool(momwire.accelerated),
             "accelerator_variant": momwire.accelerator_variant,
-            "theta_deg": theta.tolist(), "phi_deg": phi.tolist(),
-            "reference_ohm": z0, "results": rows,
-            "elapsed_s": time.perf_counter()-start}
+            "ground": kind, "theta_deg": theta.tolist(), "phi_deg": phi.tolist(),
+            "reference_ohm": z0, "results": rows, "advisories": notes,
+            "elapsed_s": time.perf_counter() - start}
+
 
 def solve_nec(path, basis):
-    # Preserve existing NEC-2 reader as a distinct, impedance-only mode.
+    # NEC-2 reader kept as a distinct, impedance-only mode.
     model = parse(path.read_text(encoding="utf-8"))
     built = build_solver(model, basis=basis)
     if len(built.ports.feed_ports) != 1:
         raise ValueError("NEC mode requires exactly one feed")
     sol = built.solver.compute_port_solution()
     feed = built.ports.feed_ports[0]
-    z = complex(1/sol.y[feed, feed])
+    z = complex(1 / sol.y[feed, feed])
     return {"schema": "momwire-nec-first-group-1", "solver": basis,
-            "momwire_version": VERSION, "accelerated": bool(momwire.accelerated),
+            "momwire_version": version(), "accelerated": bool(momwire.accelerated),
             "r_ohm": z.real, "x_ohm": z.imag,
             "scope": "first execute group only; impedance only"}
 
-def main():
+
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--solver", choices=["bs2", "razor2p"], required=True)
+    p.add_argument("--solver", choices=SOLVERS, required=True)
     p.add_argument("input", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--allow-unaccelerated", action="store_true")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     if not momwire.accelerated and not a.allow_unaccelerated:
         p.error("C++ accelerator unavailable")
     if a.input.resolve() == a.output.resolve():
@@ -116,7 +196,8 @@ def main():
         result = solve_nec(a.input, a.solver)
     else:
         p.error("Expected JSON or NEC input")
-    a.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    a.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()
