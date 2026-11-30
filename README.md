@@ -131,3 +131,6 @@ Consulta también la **[guía oficial de ejecución del motor](https://momwire.d
 
 **Alcance:** este lanzador genera el archivo de salida nativo del motor. No garantiza gráficos 2D/3D, ni convierte todas las salidas en CSV, ni convierte tarjetas NEC no soportadas. La ejecución y el tratamiento físico de `GN`, `LD` o `RP` deben verificarse en la salida y documentación del motor.
 
+## Propuesta de formato JSON común
+
+- [Propuesta de formato JSON general de entrada y salida para Momwire (borrador v0.1.0)](docs/json-format-proposal.md). Documento de referencia para el desarrollo futuro; no describe funcionalidades ya implementadas.
