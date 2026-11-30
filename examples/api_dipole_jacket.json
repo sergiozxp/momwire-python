@@ -1,0 +1,46 @@
+{
+  "wires": [
+    [
+      [
+        -2.5,
+        0,
+        3
+      ],
+      [
+        2.5,
+        0,
+        3
+      ]
+    ]
+  ],
+  "n_per_edge_per_wire": [
+    [
+      20
+    ]
+  ],
+  "feed_wire_index": 0,
+  "feed_arclength": 2.5,
+  "wire_radius": 0.001,
+  "wire_conductivity": 58000000,
+  "frequencies_mhz": [
+    7
+  ],
+  "theta_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+  ],
+  "phi_deg": [
+    0,
+    90,
+    180,
+    270,
+    360
+  ],
+  "insulation_radius": 0.002,
+  "insulation_eps_r": 3
+}

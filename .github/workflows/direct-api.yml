@@ -1,0 +1,66 @@
+name: Direct API
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+    paths: ["momwire_api.py", "tests/**", "examples/**", "requirements-api.txt", ".github/workflows/direct-api.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write   # solo para publicar los resultados en la rama ci-results (ramas del propio repositorio)
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      # Same pins as the upstream CI: identical rounding on AVX-512 runners.
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install momwire (binary wheels only)
+        run: python -m pip install "--only-binary=:all:" -r requirements-api.txt
+      - name: Environment
+        run: python -c "import momwire,sys,numpy,scipy;print(sys.version);print('momwire',momwire.accelerated,momwire.accelerator_variant,numpy.__version__,scipy.__version__)"
+      - run: python -m compileall momwire_api.py tests
+      - name: Validation (accelerated, strict)
+        run: python -m tests.check_api --out check_api.json
+      - name: Examples through the CLI (all solvers that accept them)
+        shell: bash
+        run: |
+          mkdir -p ex_out
+          for s in bs2 razor2p; do
+            for e in api_dipole_jacket api_buried_jacket api_inverted_v_sweep; do
+              python momwire_api.py --solver $s examples/$e.json ex_out/$e.$s.json
+            done
+          done
+          python momwire_api.py --solver bs2 examples/dipole_free.nec ex_out/dipole_free.bs2.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: |
+            check_api.json
+            ex_out/
+      - name: Publish results to branch ci-results
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          dir="results/${{ matrix.os }}"
+          mkdir -p "/tmp/out/$dir" && cp -r check_api.json ex_out "/tmp/out/$dir/"; cp bs2.json razor2p.json "/tmp/out/$dir/" 2>/dev/null || true
+          echo "${GITHUB_SHA} ${GITHUB_RUN_ID}" > "/tmp/out/$dir/RUN"
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin ci-results 2>/dev/null && git checkout -B ci-results FETCH_HEAD || git checkout --orphan ci-results
+            git rm -rfq . 2>/dev/null || true
+            git fetch origin ci-results 2>/dev/null && git checkout FETCH_HEAD -- . 2>/dev/null || true
+            mkdir -p "$dir" && rm -rf "$dir"/* && cp -r "/tmp/out/$dir/." "$dir/"
+            git add results && git commit -qm "results ${{ matrix.os }} ${GITHUB_SHA::7}" || true
+            git push origin ci-results && break || sleep $((RANDOM % 10 + 3))
+          done

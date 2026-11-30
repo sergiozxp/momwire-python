@@ -1,0 +1,13 @@
+{
+  "wires": [[[-8, 0, 9], [0, 0, 15]], [[0, 0, 15], [8, 0, 9]]],
+  "n_per_edge_per_wire": [[20], [20]],
+  "junctions": [[[0, "end"], [1, "start"]]],
+  "feed_wire_index": 0,
+  "feed_arclength": 10.0,
+  "wire_radius": 0.001,
+  "wire_conductivity": 58000000,
+  "ground": {"kind": "sommerfeld", "eps_r": 13, "sigma": 0.005},
+  "frequencies_mhz": [6.8, 6.9, 7.0, 7.1, 7.2],
+  "theta_deg": [0, 15, 30, 45, 60, 75, 90],
+  "phi_deg": [0, 90, 180, 270]
+}
