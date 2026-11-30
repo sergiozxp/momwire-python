@@ -57,7 +57,7 @@ jobs:
         continue-on-error: true
         run: |
           python -m pip install pyinstaller==6.16.0 2>&1 | Tee-Object -FilePath pyinstaller.log
-          python -m PyInstaller --noconfirm --onedir --name momwire-api --collect-all momwire momwire_api.py 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
+          python -m PyInstaller --noconfirm --onedir --name momwire-api --collect-all momwire --collect-submodules scipy --collect-submodules numpy momwire_api.py 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dist/momwire-api/momwire-api.exe --solver bs2 examples/api_dipole_jacket.json bs2.json 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
