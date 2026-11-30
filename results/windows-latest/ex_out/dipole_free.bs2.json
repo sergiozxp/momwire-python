@@ -1,0 +1,9 @@
+{
+  "schema": "momwire-nec-first-group-1",
+  "solver": "bs2",
+  "momwire_version": "0.99.0",
+  "accelerated": true,
+  "r_ohm": 66.94754607495904,
+  "x_ohm": -34.87254205756808,
+  "scope": "first execute group only; impedance only"
+}

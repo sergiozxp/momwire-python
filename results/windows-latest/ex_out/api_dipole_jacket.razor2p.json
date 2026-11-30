@@ -1,0 +1,90 @@
+{
+  "schema": "momwire-api-2",
+  "momwire_version": "0.99.0",
+  "solver": "razor2p",
+  "accelerated": true,
+  "accelerator_variant": "avx2",
+  "ground": "free",
+  "theta_deg": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0,
+    180.0
+  ],
+  "phi_deg": [
+    0.0,
+    90.0,
+    180.0,
+    270.0,
+    360.0
+  ],
+  "reference_ohm": 50.0,
+  "results": [
+    {
+      "frequency_mhz": 7.0,
+      "r_ohm": 2.758104150781093,
+      "x_ohm": -1972.8182211530648,
+      "swr": 28240.553097816653,
+      "gain_dbi": [
+        [
+          1.4919697902782367,
+          1.4919697902782367,
+          1.4919697902782367,
+          1.4919697902782367,
+          1.4919697902782367
+        ],
+        [
+          0.21763767137049556,
+          1.4919697902782318,
+          0.2176376713704974,
+          1.4919697902782318,
+          0.21763767137049556
+        ],
+        [
+          -4.603507198292237,
+          1.4919697902782367,
+          -4.6035071982922355,
+          1.4919697902782367,
+          -4.603507198292237
+        ],
+        [
+          -200.0,
+          1.4919697902782338,
+          -200.0,
+          1.4919697902782338,
+          -200.0
+        ],
+        [
+          -4.603507198292243,
+          1.4919697902782338,
+          -4.60350719829224,
+          1.4919697902782338,
+          -4.603507198292243
+        ],
+        [
+          0.2176376713704983,
+          1.4919697902782354,
+          0.21763767137049556,
+          1.4919697902782354,
+          0.2176376713704983
+        ],
+        [
+          1.4919697902782338,
+          1.4919697902782338,
+          1.4919697902782338,
+          1.4919697902782338,
+          1.4919697902782338
+        ]
+      ],
+      "peak_gain_dbi": 1.4919697902782367,
+      "elapsed_s": 0.010255599999993592
+    }
+  ],
+  "advisories": [
+    "7 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d)."
+  ],
+  "elapsed_s": 0.01252399999998488
+}

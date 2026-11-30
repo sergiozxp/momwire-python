@@ -1,0 +1,294 @@
+{
+  "schema": "momwire-api-2",
+  "momwire_version": "0.99.0",
+  "solver": "razor2p",
+  "accelerated": true,
+  "accelerator_variant": "avx2",
+  "ground": "sommerfeld",
+  "theta_deg": [
+    0.0,
+    15.0,
+    30.0,
+    45.0,
+    60.0,
+    75.0,
+    90.0
+  ],
+  "phi_deg": [
+    0.0,
+    90.0,
+    180.0,
+    270.0
+  ],
+  "reference_ohm": 50.0,
+  "results": [
+    {
+      "frequency_mhz": 6.8,
+      "r_ohm": 50.27318745120764,
+      "x_ohm": -123.70503670938437,
+      "swr": 7.962350253110986,
+      "gain_dbi": [
+        [
+          4.362028201494402,
+          4.362028201494402,
+          4.362028201494402,
+          4.362028201494402
+        ],
+        [
+          4.082250937129942,
+          4.601593383593073,
+          4.082250937129938,
+          4.601593383593073
+        ],
+        [
+          3.1312813798547117,
+          5.091993323261351,
+          3.1312813798547086,
+          5.091993323261351
+        ],
+        [
+          1.2291444402080471,
+          5.23116725665539,
+          1.2291444402080405,
+          5.23116725665539
+        ],
+        [
+          -1.941732423211469,
+          4.1064611467197585,
+          -1.941732423211485,
+          4.1064611467197585
+        ],
+        [
+          -6.804134350660887,
+          -0.12103762123087365,
+          -6.8041343506609175,
+          -0.12103762123087365
+        ],
+        [
+          -200.0,
+          -200.0,
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": 5.23116725665539,
+      "elapsed_s": 0.024761000000012245
+    },
+    {
+      "frequency_mhz": 6.9,
+      "r_ohm": 52.55602751392883,
+      "x_ohm": -102.48611486408807,
+      "swr": 5.827929764904184,
+      "gain_dbi": [
+        [
+          4.2718161064682265,
+          4.2718161064682265,
+          4.2718161064682265,
+          4.2718161064682265
+        ],
+        [
+          4.0008159456309444,
+          4.529333371615372,
+          4.0008159456309444,
+          4.529333371615372
+        ],
+        [
+          3.072586583811722,
+          5.0647869463618145,
+          3.0725865838117237,
+          5.0647869463618145
+        ],
+        [
+          1.1997183141304233,
+          5.257744884385574,
+          1.1997183141304268,
+          5.257744884385574
+        ],
+        [
+          -1.941755743422203,
+          4.180156697398607,
+          -1.9417557434221977,
+          4.180156697398607
+        ],
+        [
+          -6.7821779925948285,
+          -0.01545927927537136,
+          -6.782177992594816,
+          -0.01545927927537136
+        ],
+        [
+          -200.0,
+          -200.0,
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": 5.257744884385574,
+      "elapsed_s": 0.01026349999997933
+    },
+    {
+      "frequency_mhz": 7.0,
+      "r_ohm": 54.91674941510157,
+      "x_ohm": -81.35720434484345,
+      "swr": 4.180133086995734,
+      "gain_dbi": [
+        [
+          4.177467507164218,
+          4.177467507164218,
+          4.177467507164218,
+          4.177467507164218
+        ],
+        [
+          3.9155663923331967,
+          4.453510980264895,
+          3.915566392333199,
+          4.453510980264895
+        ],
+        [
+          3.0108813788673454,
+          5.0352860317377965,
+          3.0108813788673503,
+          5.0352860317377965
+        ],
+        [
+          1.1683529368360523,
+          5.283218299075591,
+          1.1683529368360641,
+          5.283218299075591
+        ],
+        [
+          -1.9422897370029273,
+          4.253512091468072,
+          -1.942289737002902,
+          4.253512091468071
+        ],
+        [
+          -6.758776868524628,
+          0.09014330874780431,
+          -6.7587768685245795,
+          0.09014330874780055
+        ],
+        [
+          -200.0,
+          -200.0,
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": 5.283218299075591,
+      "elapsed_s": 0.004641199999980472
+    },
+    {
+      "frequency_mhz": 7.1,
+      "r_ohm": 57.35792847120382,
+      "x_ohm": -60.29863296485008,
+      "swr": 2.9473973661274773,
+      "gain_dbi": [
+        [
+          4.07888753452211,
+          4.07888753452211,
+          4.07888753452211,
+          4.07888753452211
+        ],
+        [
+          3.8264204076021984,
+          4.374057487126956,
+          3.8264204076022,
+          4.374057487126956
+        ],
+        [
+          2.946110472050477,
+          5.003471402770644,
+          2.9461104720504823,
+          5.003471402770644
+        ],
+        [
+          1.1350175103805547,
+          5.3076010724125915,
+          1.1350175103805584,
+          5.307601072412588
+        ],
+        [
+          -1.9433401028604214,
+          4.326552187893491,
+          -1.9433401028604116,
+          4.3265521878934905
+        ],
+        [
+          -6.733905053161978,
+          0.19579691554313314,
+          -6.733905053161953,
+          0.19579691554313314
+        ],
+        [
+          -200.0,
+          -200.0,
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": 5.3076010724125915,
+      "elapsed_s": 0.004520899999988615
+    },
+    {
+      "frequency_mhz": 7.2,
+      "r_ohm": 59.88246634058249,
+      "x_ohm": -39.29017534149484,
+      "swr": 2.063614163047905,
+      "gain_dbi": [
+        [
+          3.9759655517353742,
+          3.9759655517353742,
+          3.9759655517353742,
+          3.9759655517353742
+        ],
+        [
+          3.7332813056327865,
+          4.290890005043168,
+          3.7332813056327883,
+          4.290890005043168
+        ],
+        [
+          2.878205588777502,
+          4.969312448642272,
+          2.878205588777511,
+          4.969312448642272
+        ],
+        [
+          1.0996698878650057,
+          5.330896661804941,
+          1.0996698878650162,
+          5.330896661804941
+        ],
+        [
+          -1.9449222621629594,
+          4.3992919122971745,
+          -1.9449222621629405,
+          4.3992919122971745
+        ],
+        [
+          -6.707545470198544,
+          0.30151829434235233,
+          -6.707545470198503,
+          0.30151829434235233
+        ],
+        [
+          -200.0,
+          -200.0,
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": 5.330896661804941,
+      "elapsed_s": 0.00412150000002498
+    }
+  ],
+  "advisories": [
+    "6.8 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d).",
+    "6.9 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d).",
+    "7 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d).",
+    "7.1 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d).",
+    "7.2 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d)."
+  ],
+  "elapsed_s": 0.05056989999999928
+}
