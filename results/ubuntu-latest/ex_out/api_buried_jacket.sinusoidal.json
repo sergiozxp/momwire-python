@@ -1,0 +1,49 @@
+{
+  "schema": "momwire-api-2",
+  "momwire_version": "0.99.0",
+  "solver": "sinusoidal",
+  "accelerated": true,
+  "accelerator_variant": "avx2",
+  "ground": "sommerfeld",
+  "theta_deg": [
+    0.0,
+    30.0,
+    60.0,
+    90.0
+  ],
+  "phi_deg": [
+    0.0,
+    90.0
+  ],
+  "reference_ohm": 50.0,
+  "results": [
+    {
+      "frequency_mhz": 3.5,
+      "r_ohm": 292.17446361610774,
+      "x_ohm": 89.35030566651386,
+      "swr": 6.404978336705982,
+      "gain_dbi": [
+        [
+          -19.8874010089327,
+          -19.8874010089327
+        ],
+        [
+          -20.11061620110614,
+          -20.955935010342138
+        ],
+        [
+          -21.32275994936387,
+          -25.230689943088098
+        ],
+        [
+          -200.0,
+          -200.0
+        ]
+      ],
+      "peak_gain_dbi": -19.8874010089327,
+      "elapsed_s": 0.03613654900001961
+    }
+  ],
+  "advisories": [],
+  "elapsed_s": 0.03761602399998765
+}

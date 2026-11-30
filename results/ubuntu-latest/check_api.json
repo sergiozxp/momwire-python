@@ -1,0 +1,184 @@
+{
+ "momwire_version": "0.99.0",
+ "accelerated": true,
+ "checks": [
+  {
+   "name": "bs2 libre = deck NEC-5 (Z)",
+   "ok": true,
+   "detail": "2.7266-2093.88j"
+  },
+  {
+   "name": "bs2 libre = deck NEC-5 (ganancia 1.50 dBi)",
+   "ok": true,
+   "detail": "1.499"
+  },
+  {
+   "name": "razor2p libre = deck NEC-5 (Z)",
+   "ok": true,
+   "detail": "2.7672-2125.07j"
+  },
+  {
+   "name": "razor2p libre = deck NEC-5 (ganancia 1.49 dBi)",
+   "ok": true,
+   "detail": "1.492"
+  },
+  {
+   "name": "bs2 enterrado = deck NEC-5 (Z)",
+   "ok": true,
+   "detail": "152.432+54.982j"
+  },
+  {
+   "name": "bs2 enterrado = deck NEC-5 (patr\u00f3n theta 0/30/60, phi 0)",
+   "ok": true,
+   "detail": "[-25.38, -25.67, -26.85]"
+  },
+  {
+   "name": "razor2p enterrado = deck NEC-5 (Z)",
+   "ok": true,
+   "detail": "154.028+58.560j"
+  },
+  {
+   "name": "bs2 forro a\u00e9reo = a'+LD2 L' (exacto)",
+   "ok": true,
+   "detail": "71.6242+33.4981j"
+  },
+  {
+   "name": "bs2 forro a\u00e9reo = valor de aceptaci\u00f3n",
+   "ok": true,
+   "detail": "71.624+33.498j"
+  },
+  {
+   "name": "bs2 forro a\u00e9reo desplaza la reactancia > 50 ohm",
+   "ok": true,
+   "detail": "bare -41.04, jacket 33.50"
+  },
+  {
+   "name": "razor2p forro a\u00e9reo = a'+LD2 L' (exacto)",
+   "ok": true,
+   "detail": "70.6861+26.2456j"
+  },
+  {
+   "name": "razor2p forro a\u00e9reo = valor de aceptaci\u00f3n",
+   "ok": true,
+   "detail": "70.686+26.246j"
+  },
+  {
+   "name": "razor2p forro a\u00e9reo desplaza la reactancia > 50 ohm",
+   "ok": true,
+   "detail": "bare -47.38, jacket 26.25"
+  },
+  {
+   "name": "bs2 forro enterrado cambia R en > 50 %",
+   "ok": true,
+   "detail": "bare 157.9, jacket 292.2"
+  },
+  {
+   "name": "razor2p forro enterrado cambia R en > 50 %",
+   "ok": true,
+   "detail": "bare 153.9, jacket 295.5"
+  },
+  {
+   "name": "barrido: X mon\u00f3tona creciente",
+   "ok": true,
+   "detail": "[-84.1, -40.0, 3.6, 47.0]"
+  },
+  {
+   "name": "barrido: ROE = (1+|G|)/(1-|G|)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "patr\u00f3n dipolo \u03bb/2 libre \u2248 2.1 dBi en el ecuador",
+   "ok": true,
+   "detail": "2.111"
+  },
+  {
+   "name": "patr\u00f3n dipolo: simetr\u00eda theta/180-theta y nulo en el eje",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "monopolo \u03bb/4 sobre PEC: \u2248 5.2 dBi a 0\u00b0 de elevaci\u00f3n",
+   "ok": true,
+   "detail": "5.169"
+  },
+  {
+   "name": "roster: bs1 bs2 bs3 hmatrix arrayblock sinusoidal sg razor2p resuelven",
+   "ok": true,
+   "detail": "arrayblock, bs1, bs2, bs3, hmatrix, pulse, razor2p, sg, sinusoidal"
+  },
+  {
+   "name": "roster: bs2/bs3/sg/hmatrix/arrayblock coinciden en Z (< 1 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hmatrix rechaza hilos enterrados",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pulse rechaza p\u00e9rdidas de conductor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V invertida con uni\u00f3n: bs2 y sinusoidal coinciden (|\u0394Z| < 5 %)",
+   "ok": true,
+   "detail": "bs2 54.1-80.4j sin 55.2-82.0j"
+  },
+  {
+   "name": "rechaza clave desconocida",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rechaza frecuencia negativa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rechaza theta fuera de rango",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "roster": {
+  "bs2": [
+   67.18814772575739,
+   -41.037407676329956
+  ],
+  "bs1": [
+   66.43224085164111,
+   -42.395085800741924
+  ],
+  "hmatrix": [
+   67.18814783613553,
+   -41.03740753814917
+  ],
+  "arrayblock": [
+   67.18814783613553,
+   -41.03740753814917
+  ],
+  "sinusoidal": [
+   67.38256888854372,
+   -41.73374415981937
+  ],
+  "sg": [
+   67.18671558769762,
+   -41.04358431028035
+  ],
+  "razor2p": [
+   65.89637946468228,
+   -47.38437327901268
+  ],
+  "pulse": [
+   75.78442363813018,
+   15.764013448392099
+  ],
+  "bs3": [
+   67.05492799297123,
+   -40.92088696587596
+  ]
+ }
+}

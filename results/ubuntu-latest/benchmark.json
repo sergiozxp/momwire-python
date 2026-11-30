@@ -1,0 +1,18 @@
+{
+ "momwire_version": "0.99.0",
+ "accelerated": true,
+ "rows": [
+  {
+   "solver": "bs2",
+   "api_process_s": 0.4669214020000254,
+   "api_solve_s": 0.01471879700000045,
+   "deck_launcher_process_s": 0.5197828310000148
+  },
+  {
+   "solver": "razor2p",
+   "api_process_s": 0.4751025870000092,
+   "api_solve_s": 0.013486574000012297,
+   "deck_launcher_process_s": 0.5223552789999815
+  }
+ ]
+}
