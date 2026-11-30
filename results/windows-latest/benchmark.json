@@ -4,15 +4,15 @@
  "rows": [
   {
    "solver": "bs2",
-   "api_process_s": 0.7097144000000242,
-   "api_solve_s": 0.02785679999999502,
-   "deck_launcher_process_s": 0.8043932000000211
+   "api_process_s": 0.5584817000000157,
+   "api_solve_s": 0.021091799999993555,
+   "deck_launcher_process_s": 0.6241292999999928
   },
   {
    "solver": "razor2p",
-   "api_process_s": 0.704385000000002,
-   "api_solve_s": 0.02688430000000608,
-   "deck_launcher_process_s": 0.7796762000000115
+   "api_process_s": 0.5634244999999964,
+   "api_solve_s": 0.019479600000011033,
+   "deck_launcher_process_s": 0.6183824000000016
   }
  ]
 }
