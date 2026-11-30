@@ -1,0 +1,27 @@
+name: Release API directa
+on:
+  push:
+    tags: ["api-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "--only-binary=:all:" -r requirements-api.txt
+      - name: Pruebas de funcionamiento (aceleración estricta)
+        run: python -m tests.check_api
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -qr momwire-python-api.zip momwire_api.py requirements-api.txt docs/direct-api.md examples tests -x "*__pycache__*" "*.pyc"
+          gh release create "$GITHUB_REF_NAME" momwire-python-api.zip \
+            --title "API directa de Momwire 0.99.0 — BS2 y Razor2P (Ubuntu)" --notes-file docs/RELEASE_NOTES.md
