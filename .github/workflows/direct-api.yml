@@ -54,7 +54,6 @@ jobs:
       - name: Portable Windows build (PyInstaller)
         if: runner.os == 'Windows'
         shell: pwsh
-        continue-on-error: true
         run: |
           python -m pip install pyinstaller==6.16.0 2>&1 | Tee-Object -FilePath pyinstaller.log
           python -m PyInstaller --noconfirm --onedir --name momwire-api --collect-all momwire --collect-all scipy --collect-submodules numpy --hidden-import scipy._external.array_api_compat.numpy.fft --hidden-import scipy._external.array_api_compat.numpy.linalg momwire_api.py 2>&1 | Tee-Object -FilePath pyinstaller.log -Append
