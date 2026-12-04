@@ -968,7 +968,7 @@
           ]
         }
       },
-      "elapsed_s": 0.010717421999999033
+      "elapsed_s": 0.010751552999863634
     },
     {
       "frequency_mhz": 6.9,
@@ -1916,7 +1916,7 @@
           ]
         }
       },
-      "elapsed_s": 0.008236040999989314
+      "elapsed_s": 0.008118685999988884
     },
     {
       "frequency_mhz": 7.0,
@@ -2864,7 +2864,7 @@
           ]
         }
       },
-      "elapsed_s": 0.003316291000004412
+      "elapsed_s": 0.0031269930000235036
     },
     {
       "frequency_mhz": 7.1,
@@ -3812,7 +3812,7 @@
           ]
         }
       },
-      "elapsed_s": 0.003436704000009172
+      "elapsed_s": 0.0030534659999830183
     },
     {
       "frequency_mhz": 7.2,
@@ -4760,7 +4760,7 @@
           ]
         }
       },
-      "elapsed_s": 0.003530048000001784
+      "elapsed_s": 0.003088536999939606
     }
   ],
   "advisories": [
@@ -4770,5 +4770,5 @@
     "7.1 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d).",
     "7.2 MHz: razor2p is first order in the far mesh: its path (razor-blade) testing rule is NEC-5's, which converges more slowly than a Galerkin-tested basis, so a coarse answer is systematically off rather than noisy. Measured over 88 antennaknobs catalog decks at their shipped mesh density, the driving-point impedance is a median 3.3 % from converged, with a tail to 34 % (2.29 ohm median in absolute terms, though the relative figure is the readable one: in ohms the ranking follows |Z| rather than accuracy). The ground barely matters \u2014 free-space and Sommerfeld medians agree to 2 %. It is order 1 in the mesh, so DOUBLING the segment count on the razor path roughly HALVES the error; there is no mesh at which it is free. For a converged answer use BSplineSolver (degree 2), which is already converged at these same segment counts. Advisory: nothing is remeshed and nothing is refused \u2014 a coarse mesh is a legitimate thing to ask for, and every rung of a convergence ladder but the last is one. See stevenmburns/momwire#845 (antennaknobs scratch/845-mesh-policy, commit 6bafd991d)."
   ],
-  "elapsed_s": 0.03052276900000095
+  "elapsed_s": 0.029400486999975328
 }
