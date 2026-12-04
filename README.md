@@ -1,136 +1,127 @@
-# momwire 0.97.2 con BS2: guía para Windows y Python
+# momwire-python: API directa de Momwire 0.99.0 (Linux)
 
-Este repositorio ofrece un ejemplo pequeño y reproducible para ejecutar el
-solucionador **BS2** de [`momwire`](https://github.com/stevenmburns/momwire)
-desde Python. No modifica ni redistribuye el motor: instala la versión
-`0.97.2` desde PyPI y utiliza sus interfaces oficiales `momwire.deck` y
-`BSplineSolver`.
+`momwire_api.py` entrega un modelo de antena en **JSON** a los solvers **BS2** y **Razor2P** de
+[Momwire](https://github.com/stevenmburns/momwire) y devuelve los resultados en **JSON**.
+No pasa por el lector de archivos NEC, por lo que permite usar capacidades que ese formato no admite:
+forro dieléctrico de los conductores, hilos enterrados, conductividad y radio por hilo, cargas RLC
+distribuidas, kernel extendido, corrientes y campos lejanos complejos.
 
-## Requisitos
+No modifica ni redistribuye Momwire: instala `momwire==0.99.0` desde PyPI. Requiere Linux de 64 bits
+(probado en Ubuntu) con la aceleración C++ de Momwire.
 
-- Windows x64 (también puede adaptarse a macOS o Linux).
-- Python de 64 bits, versión 3.10 o posterior. Se recomienda Python 3.12.
-- Conexión a Internet durante la instalación de `momwire` y sus dependencias.
+## Instalación en Linux (Ubuntu)
 
-PyPI publica wheels de `momwire 0.97.2`, incluido Windows x64 para las
-versiones compatibles de CPython. `pip` selecciona automáticamente el wheel
-correspondiente a la instalación de Python.
-
-## Instalación automática en Windows (un solo BAT)
-
-1. Descarga **[`momwire-python-win64.zip`](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)** desde **Releases → Assets** y descomprímelo. El archivo `Instalar_momwire.bat` queda directamente en la carpeta extraída.
-2. **[1/3] Python:** el instalador busca una versión compatible de **64 bits** (3.10 a 3.13), muestra su versión completa y ruta, e indica si la reutiliza sin modificarla. Si ya existe `.venv`, informa el Python de ese entorno.
-3. Si no encuentra Python compatible, lo informa y **pregunta si autorizas** descargar e instalar Python 3.12.10 desde el servidor oficial (`python.org`). Verifica la firma digital válida de **Python Software Foundation** antes de instalarlo, solo para tu usuario.
-4. **[2/3] Entorno .venv**: crea o reutiliza el entorno Python de esta carpeta. **[3/3] momwire**: instala `momwire==0.97.2` desde PyPI, verifica su presencia, muestra la versión instalada y termina correctamente. **Para simular una antena, haz doble clic en `Ejecutar_momwire.bat`**.
-5. En futuras ejecuciones, basta con abrir **`Ejecutar_momwire.bat`** para seleccionar una antena.
-
-Necesitas Windows x64, conexión a Internet durante la primera instalación y permiso para instalar Python en tu cuenta de usuario. No se requieren permisos de administrador en una configuración habitual; en equipos administrados pueden existir restricciones. El instalador no sobrescribe archivos NEC ni modifica intencionalmente instalaciones previas de Python.
-
-**Descarga oficial de respaldo:** [Python 3.12.10 para Windows x64](https://www.python.org/downloads/release/python-31210/). Esta es la última versión 3.12 que publicó un instalador clásico de Windows de 64 bits; las actualizaciones posteriores de la rama no distribuyen instalador binario clásico.
-
-### Alternativa: instalación manual con PowerShell
-
-Si prefieres controlar cada paso y ya tienes Python 3.12 de 64 bits, abre PowerShell en la carpeta del repositorio:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe .\examples\run_bs2.py
+```bash
+sudo apt update && sudo apt -y install git python3 python3-venv python3-pip build-essential
+cd ~ && git clone https://github.com/sergiozxp/momwire-python.git
+cd momwire-python
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements-api.txt
+.venv/bin/pip show momwire | head -2      # debe decir Version: 0.99.0
 ```
 
-## Ejecutar el ejemplo BS2
+## Instalación en Windows (Ubuntu en WSL)
 
-Desde la carpeta raíz del repositorio:
+Momwire se usa en Windows a través de Ubuntu en WSL (Subsistema de Windows para Linux).
+
+1. En PowerShell, instala Ubuntu:
+
+   ```powershell
+   wsl --install -d Ubuntu-24.04
+   ```
+
+   Al terminar, Ubuntu pide crear un usuario y una contraseña de Linux.
+
+2. Comprueba la instalación (en PowerShell):
+
+   ```powershell
+   wsl -l -v
+   ```
+
+   Debe aparecer `Ubuntu-24.04` con VERSION 2.
+
+3. Abre Ubuntu (`wsl -d Ubuntu-24.04`) y sigue los pasos de **Instalación en Linux**.
+
+Los archivos de Windows se ven desde Ubuntu en `/mnt/c/...`, y los de Ubuntu desde el Explorador de
+Windows en **Linux → Ubuntu-24.04**. Para ejecutar desde Windows sin abrir Ubuntu:
 
 ```powershell
-python .\examples\run_bs2.py
+wsl -d Ubuntu-24.04 -- bash -lc "~/momwire-python/.venv/bin/python ~/momwire-python/momwire_api.py --solver bs2 entrada.json salida.json"
 ```
 
-El script carga `examples/dipole_free.nec`, crea el solver con
-`build_solver(..., basis="bs2")` y resuelve el puerto `EX` central. Para
-usar otro deck NEC compatible:
+(con la consola situada en la carpeta de Windows que contiene `entrada.json`).
 
-```powershell
-python .\examples\run_bs2.py C:\ruta\a\mi_antena.nec
+## Uso
+
+```bash
+.venv/bin/python momwire_api.py --solver bs2 examples/api_dipole_bare.json salida.json
+.venv/bin/python momwire_api.py --solver razor2p examples/api_dipole_bare.json salida.json
 ```
 
-La salida incluye la impedancia compleja y si el acelerador C++ de momwire se
-cargó. Si muestra que no hay acelerador, el solver utiliza la implementación
-Python más lenta; el script lo informa expresamente.
+Sin aceleración C++ el programa se niega a correr (salvo `--allow-unaccelerated`, solo para pruebas).
 
-## Modelo incluido
+## JSON de entrada (resumen)
 
-`examples/dipole_free.nec` define un dipolo recto de 10 m, radio de hilo de
-1 mm, 41 segmentos, alimentación central y frecuencia de 14,2 MHz en espacio
-libre. Es un ejemplo de uso del API y no una referencia de validación ni una
-afirmación de convergencia numérica.
+Unidades SI; frecuencias en MHz y ángulos en grados. Detalle completo en [`docs/direct-api.md`](docs/direct-api.md).
 
-El lector NEC de momwire admite un dialecto documentado, no todas las tarjetas
-de todas las variantes NEC. Consulta la
-[gramática del lector NEC-2](https://momwire.dev/reference/deck-grammar-nec2/)
-antes de adaptar otros decks. Una tarjeta no compatible debe retirarse o
-traducirse según esa documentación; no se ignora silenciosamente.
+| Clave | Contenido |
+|---|---|
+| `wires` | hilos como polilíneas `[[x,y,z],…]`; z < 0 = hilo enterrado |
+| `n_per_edge_per_wire` | segmentos por tramo de cada hilo |
+| `feed_wire_index`, `feed_arclength` | hilo y posición (m desde su inicio) de la fuente de 1 V |
+| `wire_radius` | radio en m (número o lista por hilo) |
+| `wire_conductivity` | conductividad en S/m (número o lista por hilo) |
+| `insulation_radius`, `insulation_eps_r`, `insulation_loss_tangent` | forro dieléctrico |
+| `distributed_rlc` | cargas RLC distribuidas por hilo |
+| `junctions` | uniones entre extremos de hilos |
+| `extended_kernel` | kernel extendido de hilo delgado |
+| `ground` | `free`, `pec`, `reflection` o `sommerfeld` (con `eps_r` y `sigma`) |
+| `frequencies_mhz` | lista de frecuencias (barrido) |
+| `theta_deg`, `phi_deg` | malla del patrón |
+| `reference_ohm` | impedancia de referencia de la ROE (50 por defecto) |
+
+Ejemplo mínimo (dipolo de cobre sobre suelo real):
+
+```json
+{
+  "wires": [[[-2.5, 0, 3], [2.5, 0, 3]]],
+  "n_per_edge_per_wire": [[20]],
+  "feed_wire_index": 0, "feed_arclength": 2.5,
+  "wire_radius": 0.001, "wire_conductivity": 58000000,
+  "ground": {"kind": "sommerfeld", "eps_r": 13, "sigma": 0.005},
+  "frequencies_mhz": [7.0],
+  "theta_deg": [0, 30, 60, 90], "phi_deg": [0, 90]
+}
+```
+
+## JSON de salida (`momwire-api-3`, resumen)
+
+Raíz: versión de Momwire, solver, aceleración, suelo, malla angular, avisos y una lista `results`
+con una entrada por frecuencia:
+
+| Campo | Contenido |
+|---|---|
+| `frequency_mhz` | frecuencia |
+| `r_ohm`, `x_ohm` | impedancia de entrada |
+| `swr`, `return_loss_db`, `reflection_coefficient` | respecto de `reference_ohm` |
+| `feed_current_a`, `input_power_w` | corriente y potencia de entrada (fuente de 1 V pico) |
+| `gain_dbi`, `gain_theta_dbi`, `gain_phi_dbi` | ganancia total y por polarización `[theta][phi]` |
+| `e_theta`, `e_phi` | campos lejanos complejos |
+| `peak_gain_dbi`, `peak_direction` | máximo de la malla |
+| `currents` | corrientes por elemento (punto medio y momento I·dl) |
+
+## Ejemplos
+
+En `examples/`: dipolo desnudo, dipolo con forro, hilo enterrado con forro y V invertida con barrido.
+
+## Limitaciones
+
+Una sola fuente de tensión; sin líneas de transmisión, redes ni cargas concentradas. Razor2P exige la
+fuente sobre un nudo y detecta las uniones por la geometría. Ver [`docs/direct-api.md`](docs/direct-api.md).
 
 ## Versión, fuente y licencias
 
-- Distribución instalada: [`momwire 0.97.2` en PyPI](https://pypi.org/project/momwire/0.97.2/).
-- Código upstream: [`stevenmburns/momwire`](https://github.com/stevenmburns/momwire).
-- Commit de referencia de esta versión: [`1d2734e085f481ad10acf417aa7f89b34f54c224`](https://github.com/stevenmburns/momwire/commit/1d2734e085f481ad10acf417aa7f89b34f54c224).
-- momwire declara licencia MIT; revisa el archivo `LICENSE` del proyecto
-  original y los avisos de sus dependencias en sus distribuciones.
-- Este repositorio contiene únicamente esta guía y el ejemplo de integración;
-  momwire y sus dependencias se instalan desde PyPI bajo sus respectivas
-  licencias.
-
-## Qué hace BS2
-
-`bs2` selecciona el `BSplineSolver` de Galerkin con funciones B-spline de
-grado 2. Es una formulación MoM del proyecto momwire, distinta de la
-discretización sinusoidal tradicional de NEC-2. No es el ejecutable oficial
-NEC-2 ni NEC-5. Para comparaciones científicas, conserva las condiciones
-físicas, verifica compatibilidad de las tarjetas y estudia convergencia de
-malla; una ejecución del ejemplo por sí sola no demuestra precisión.
-
-## Fuentes
-
-- [Proyecto momwire](https://github.com/stevenmburns/momwire)
-- [README upstream fijado al commit de referencia](https://github.com/stevenmburns/momwire/blob/1d2734e085f481ad10acf417aa7f89b34f54c224/README.md)
-- [Distribuciones PyPI 0.97.2](https://pypi.org/project/momwire/0.97.2/)
-
-## Uso sencillo en Windows (sin escribir comandos)
-
-Descarga desde **[Releases → Assets → momwire-python-win64.zip](https://github.com/sergiozxp/momwire-python/releases/tag/v1.0-win64)**, descomprime el ZIP (sin carpeta intermedia) y ejecuta **`Instalar_momwire.bat`**: verifica Python, ofrece instalarlo si falta, instala momwire y muestra su versión antes de terminar. Después, haz doble clic en **`Ejecutar_momwire.bat`** para abrir el selector NEC; usa este mismo archivo BAT para las siguientes simulaciones.
-
-El selector empieza en la carpeta del BAT. El motor oficial `momwire-nec2c.exe` recibe **el archivo NEC original, sin modificar ninguna tarjeta**.
-
-**Dónde se guarda el resultado:** si existe una carpeta `salidas` dos niveles por encima de la carpeta que contiene `seleccionar_y_ejecutar.py`, el archivo `nombre_momwire.out` se guarda allí; si no, se guarda junto al archivo NEC. Ejemplo: si el script está en `C:\\antenas\\motores\\momwire-python-main`, la salida se guarda en `C:\\antenas\\salidas` cuando esa carpeta existe.
-
-Al finalizar, el lanzador muestra en la consola **Bloques de frecuencia : N** (líneas `FREQUENCY :`) y **Bloques de patron : N** (líneas `RADIATION PATTERNS`). Advierte con **ATENCION** cuando el archivo contiene `ERROR`, imprime la ruta del `.out` y el mensaje **«Suba este archivo al visor, eligiendo el motor momwire.»**. Abre automáticamente el Explorador de Windows con el archivo de salida seleccionado; **no pregunta si deseas abrir el Bloc de notas**.
-
-Si momwire rechaza una instrucción o informa `ERROR:`, el lanzador muestra el problema y escribe `nombre_momwire_error.txt` **junto al archivo NEC original**, como antes. Si ya existe el archivo de salida, solicita confirmación antes de reemplazarlo. Los archivos `.nec` nunca se sobrescriben.
-
-### Compatibilidad de tarjetas NEC-2
-
-El lanzador **no implementa por su cuenta** los cálculos: entrega las tarjetas al intérprete de `momwire-nec2c`. Este motor reconoce un *subconjunto documentado* del dialecto NEC-2, con restricciones de campos y geometría. La aceptación de una tarjeta no garantiza compatibilidad con todas sus variantes ni equivalencia numérica con NEC-2.
-
-| Tarjeta | Función | Precaución |
-|---|---|---|
-| `CM`, `CE`, `EN` | Comentarios y finalización | Formato NEC estándar, sujeto al lector |
-| `GW`, `GE` | Geometría de conductores | Verificar radios, segmentos y conexiones |
-| `EX` | Excitación | Verificar puerto y ubicación física de la fuente |
-| `FR` | Frecuencia y barrido | Lo interpreta el motor; el BAT no lo descompone |
-| `GN` | Terreno | Depende del tipo y de la formulación admitida |
-| `LD` | Cargas y pérdidas | Depende del subtipo de carga |
-| `RP` | Solicitud de patrón | La salida nativa puede contener datos; el BAT no produce gráficos 2D/3D |
-| Otras tarjetas (`NT`, `TL`, `EK`, etc.) | Redes, líneas, opciones | Consultar compatibilidad y restricciones por tarjeta |
-
-Consulta la lista normativa, con tarjetas admitidas, rechazadas y restricciones:
-**[Gramática NEC-2 de momwire](https://momwire.dev/reference/deck-grammar-nec2/)**.
-Consulta también la **[guía oficial de ejecución del motor](https://momwire.dev/reference/portal-usage/)**.
-
-**Alcance:** este lanzador genera el archivo de salida nativo del motor. No garantiza gráficos 2D/3D, ni convierte todas las salidas en CSV, ni convierte tarjetas NEC no soportadas. La ejecución y el tratamiento físico de `GN`, `LD` o `RP` deben verificarse en la salida y documentación del motor.
-
-## Propuesta de formato JSON común
-
-- [Propuesta de formato JSON general de entrada y salida para Momwire (borrador v0.1.0)](docs/json-format-proposal.md). Documento de referencia para el desarrollo futuro; no describe funcionalidades ya implementadas.
+- [`momwire 0.99.0` en PyPI](https://pypi.org/project/momwire/0.99.0/); código upstream:
+  [stevenmburns/momwire](https://github.com/stevenmburns/momwire) (licencia MIT).
+- Este repositorio contiene solo la interfaz, la documentación y los ejemplos.
