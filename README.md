@@ -117,8 +117,12 @@ En `examples/`: dipolo desnudo, dipolo con forro, hilo enterrado con forro y V i
 
 ## Limitaciones
 
-Una sola fuente de tensión; sin líneas de transmisión, redes ni cargas concentradas. Razor2P exige la
-fuente sobre un nudo y detecta las uniones por la geometría. Ver [`docs/direct-api.md`](docs/direct-api.md).
+**De esta API (Momwire sí las admite en su lector NEC):** una sola fuente de tensión; sin líneas de
+transmisión (`TL`), redes de dos puertas (`NT`) ni cargas concentradas (`LD` 0, 1 y 4). Se agregarán en
+etapas posteriores.
+
+**Del propio Momwire:** Razor2P exige la fuente sobre un nudo (extremo de segmento) y detecta las
+uniones por la geometría. Ver [`docs/direct-api.md`](docs/direct-api.md).
 
 ## Versión, fuente y licencias
 
